@@ -65,15 +65,14 @@ display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 0.95rem;
 }
 .top nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .top nav a:hover { border-bottom-color: var(--hibiscus); }
-.hero { padding-top: 64px; padding-bottom: 0; }
+.hero { padding-top: 56px; padding-bottom: 0; }
 .hero h1 {
 font-family: var(--display);
 font-weight: 700;
-font-size: clamp(2.5rem, 7.2vw, 5.4rem);
-line-height: 0.98;
-letter-spacing: -0.035em;
+font-size: clamp(2.3rem, 4.4vw, 3.5rem);
+line-height: 1.04;
+letter-spacing: -0.03em;
 margin: 0 0 28px;
-max-width: 15ch;
 }
 .hero p.lede {
 font-size: clamp(1.05rem, 1.6vw, 1.25rem);
@@ -100,6 +99,48 @@ margin: 0; padding: 0;
 .facts div:first-child { border-left: 0; }
 .facts dt { font-size: 0.85rem; color: #A9CFC9; margin-bottom: 4px; }
 .facts dd { margin: 0; font-weight: 500; line-height: 1.4; }
+/* Hero layout and the skill matcher */
+.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); gap: 48px; align-items: start; }
+.nav-resume { border: 1.5px solid rgba(255,255,255,0.7) !important; border-radius: 999px; padding: 5px 14px !important; }
+.nav-resume:hover { background: var(--white); color: var(--lagoon-deep); }
+.matcher {
+position: relative; background: var(--paper); color: var(--ink);
+border-radius: 18px; padding: 26px 24px 22px; margin-bottom: 56px;
+box-shadow: 10px 10px 0 var(--hibiscus);
+}
+.matcher h2 { font-family: var(--display); font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; padding-right: 64px; }
+.matcher-help { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
+.tiles { position: absolute; top: 22px; right: 22px; display: grid; grid-template-columns: repeat(3, 12px); gap: 4px; }
+.tiles i { width: 12px; height: 12px; border-radius: 3px; background: var(--foam); transition: background 0.25s; }
+.tiles i.on { background: var(--hibiscus); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip {
+font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer;
+background: var(--white); color: var(--ink); border: 1.5px solid var(--rule);
+border-radius: 999px; padding: 7px 14px; transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.chip:hover { border-color: var(--lagoon); }
+.chip[aria-pressed="true"] { background: var(--lagoon); border-color: var(--lagoon); color: var(--white); }
+.results { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); min-height: 132px; }
+.results-empty { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
+.results-count { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
+.results-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.results-list a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; font-size: 0.95rem; padding: 6px 10px; border-radius: 8px; background: var(--white); border: 1px solid var(--rule); }
+.results-list a:hover { border-color: var(--hibiscus); }
+.results-list span { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; }
+.clear { font: inherit; font-size: 0.9rem; margin-top: 12px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--lagoon-deep); text-decoration: underline; text-decoration-color: var(--hibiscus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+/* Matched and unmatched items further down the page */
+.item { transition: opacity 0.25s, box-shadow 0.25s; scroll-margin-top: 24px; }
+body.matching .item:not(.hit) { opacity: 0.38; }
+body.matching .project.hit { box-shadow: 0 0 0 3px var(--hibiscus); border-color: transparent; }
+body.matching .timeline > .hit h3::after {
+content: "Match"; font-family: var(--body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0;
+background: var(--hibiscus); color: var(--white); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px;
+}
+.hero h1 span { display: block; animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
+.hero h1 span:nth-child(2) { animation-delay: 0.08s; }
+.hero h1 span:nth-child(3) { animation-delay: 0.16s; }
+@keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
 /* Sections */
 section.block { padding: 84px 0 0; }
 .cols { display: grid; grid-template-columns: 220px 1fr; gap: 24px 56px; }
@@ -190,6 +231,11 @@ overflow-wrap: anywhere;
 .elsewhere a { text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 2px; }
 .elsewhere a:hover { border-bottom-color: var(--hibiscus); }
 .fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #9DB5B1; }
+@media (max-width: 960px) {
+.hero { grid-template-columns: 1fr; gap: 0; }
+.actions { margin-bottom: 36px; }
+.matcher { margin-right: 10px; }
+}
 @media (max-width: 860px) {
 .cols { grid-template-columns: 1fr; gap: 26px; }
 .cols > h2 { position: static; }
@@ -210,7 +256,7 @@ body { font-size: 16px; }
 .project { padding: 22px 20px 20px; }
 .facts div { padding: 14px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } .item, .tiles i, .chip { transition: none; } }
 </style>
 </head>
 <body>
@@ -225,16 +271,41 @@ body { font-size: 16px; }
 <li><a href="#skills">Skills</a></li>
 <li><a href="#education">Education</a></li>
 <li><a href="#contact">Contact</a></li>
+<li><a class="nav-resume" href="Srushti_Visweswaraiah_Resume.pdf">Resume</a></li>
 </ul>
 </nav>
 </header>
 <div class="wrap hero">
-<h1>Software engineer for APIs, interfaces and applied AI.</h1>
+<div class="hero-main">
+<h1><span>Software engineer</span> <span>for APIs, interfaces</span> <span>and applied AI.</span></h1>
 <p class="lede">I have 1.5 years of industry experience building REST APIs and React interfaces, and an M.S. in Computer Science from Florida International University. Recently I built a Python AI agent that automates document work with retrieval-augmented generation.</p>
 <div class="actions">
 <a class="btn solid" href="mailto:srushtiv0000@gmail.com">Email me</a>
 <a class="btn line" href="Srushti_Visweswaraiah_Resume.pdf">Download resume (PDF)</a>
 </div>
+</div>
+<aside class="matcher" aria-labelledby="matcher-title">
+<div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+<h2 id="matcher-title">What are you hiring for?</h2>
+<p class="matcher-help">Select a skill to see where I've used it.</p>
+<div class="chips" role="group" aria-label="Skills to match">
+<button type="button" class="chip" data-skill="rest" aria-pressed="false">REST APIs</button>
+<button type="button" class="chip" data-skill="react" aria-pressed="false">React</button>
+<button type="button" class="chip" data-skill="python" aria-pressed="false">Python</button>
+<button type="button" class="chip" data-skill="typescript" aria-pressed="false">TypeScript</button>
+<button type="button" class="chip" data-skill="rag" aria-pressed="false">RAG and agents</button>
+<button type="button" class="chip" data-skill="llm" aria-pressed="false">LLM APIs</button>
+<button type="button" class="chip" data-skill="testing" aria-pressed="false">Testing and CI</button>
+<button type="button" class="chip" data-skill="databases" aria-pressed="false">Databases</button>
+<button type="button" class="chip" data-skill="deeplearning" aria-pressed="false">Deep learning</button>
+</div>
+<div class="results" aria-live="polite">
+<p class="results-empty">Matching roles and projects will be listed here.</p>
+<p class="results-count" hidden></p>
+<ul class="results-list"></ul>
+<button type="button" class="clear" hidden>Clear selection</button>
+</div>
+</aside>
 </div>
 <div class="wrap" style="padding-left:0;padding-right:0;">
 <dl class="facts">
@@ -249,7 +320,7 @@ body { font-size: 16px; }
 <div class="wrap cols">
 <h2>Experience</h2>
 <ol class="timeline">
-<li>
+<li class="item" id="x-intern" data-label="Backend Engineering Intern, Matchy Matchy" data-kind="Experience" data-skills="rest testing databases">
 <div class="when">Nov 2026 to present</div>
 <div>
 <h3>Backend Engineering Intern</h3>
@@ -260,7 +331,7 @@ body { font-size: 16px; }
 </ul>
 </div>
 </li>
-<li>
+<li class="item" id="x-ta" data-label="Graduate Teaching Assistant, FIU" data-kind="Experience" data-skills="">
 <div class="when">Aug 2024 to May 2026</div>
 <div>
 <h3>Graduate Teaching Assistant</h3>
@@ -270,7 +341,7 @@ body { font-size: 16px; }
 </ul>
 </div>
 </li>
-<li>
+<li class="item" id="x-softdev" data-label="Software Developer, Matchy Matchy" data-kind="Experience" data-skills="react">
 <div class="when">Oct 2023 to Jul 2024</div>
 <div>
 <h3>Software Developer</h3>
@@ -281,7 +352,7 @@ body { font-size: 16px; }
 </ul>
 </div>
 </li>
-<li>
+<li class="item" id="x-aptean" data-label="Associate Software Developer, Aptean" data-kind="Experience" data-skills="rest testing">
 <div class="when">Mar 2023 to Sep 2023</div>
 <div>
 <h3>Associate Software Developer</h3>
@@ -299,14 +370,14 @@ body { font-size: 16px; }
 <div class="wrap cols">
 <h2>Projects</h2>
 <div class="projects">
-<article class="project lead">
+<article class="project lead item" id="x-llmagent" data-label="LLM Agent and RAG Assistant" data-kind="Project" data-skills="python rag llm">
 <h3>LLM Agent and RAG Assistant</h3>
 <p class="stack">Python, OpenAI, Azure OpenAI, Claude and Gemini APIs. Florida International University project.</p>
 <p class="what">A RAG agent for document Q&amp;A and tool calls that runs across four LLM APIs.</p>
 <p class="what">It automated three manual document workflows through scripted batch summarization, classification, and data extraction.</p>
 </article>
 <div class="pair">
-<article class="project">
+<article class="project item" id="x-raginterface" data-label="RAG Interface" data-kind="Project" data-skills="typescript react rag">
 <h3>RAG Interface</h3>
 <p class="stack">Next.js, TypeScript</p>
 <p class="what">A browser-based conversational interface for exploring retrieval-augmented generation, deployed on Vercel.</p>
@@ -315,7 +386,7 @@ body { font-size: 16px; }
 <li><a href="https://github.com/Sv542/RAG">View the source</a></li>
 </ul>
 </article>
-<article class="project">
+<article class="project item" id="x-concept" data-label="Concept Simulator" data-kind="Project" data-skills="typescript react llm">
 <h3>Concept Simulator</h3>
 <p class="stack">TypeScript, React, Gemini API, Vercel</p>
 <p class="what">Turns PDFs, images, and text files into interactive simulations of physics, math, and algorithms using the Gemini API.</p>
@@ -323,12 +394,12 @@ body { font-size: 16px; }
 <li><a href="https://github.com/Sv542/concept-simulator">View the source</a></li>
 </ul>
 </article>
-<article class="project">
+<article class="project item" id="x-movie" data-label="Movie Review Chatbot" data-kind="Project" data-skills="python deeplearning">
 <h3>Movie Review Chatbot</h3>
 <p class="stack">Python, Hugging Face Transformers, PEFT, QLoRA</p>
 <p class="what">A transformer LLM fine-tuned with 4-bit QLoRA, which cut model-weight memory by about 75% versus 16-bit weights. Responses were scored for relevance and coherence.</p>
 </article>
-<article class="project">
+<article class="project item" id="x-medical" data-label="Medical Report Generator" data-kind="Project" data-skills="python deeplearning">
 <h3>Medical Report Generator</h3>
 <p class="stack">Python, Flask, CNN encoder, Transformer decoder. Undergraduate capstone.</p>
 <p class="what">A Flask app serving a CNN encoder-decoder model that drafts radiology reports from paired chest X-rays.</p>
@@ -383,5 +454,53 @@ body { font-size: 16px; }
 <p class="fine">Srushti Visweswaraiah, Miami, FL</p>
 </div>
 </footer>
+<script>
+(function () {
+var chips = document.querySelectorAll(".chip");
+var items = document.querySelectorAll(".item");
+var tiles = document.querySelectorAll(".tiles i");
+var empty = document.querySelector(".results-empty");
+var count = document.querySelector(".results-count");
+var list = document.querySelector(".results-list");
+var clear = document.querySelector(".clear");
+var current = null;
+function show(skill, label) {
+current = skill;
+var hits = [];
+items.forEach(function (el) {
+var has = !!skill && el.getAttribute("data-skills").split(" ").indexOf(skill) !== -1;
+el.classList.toggle("hit", has);
+if (has) hits.push(el);
+});
+chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-skill") === skill)); });
+document.body.classList.toggle("matching", !!skill);
+tiles.forEach(function (t, i) { t.classList.toggle("on", i < hits.length); });
+list.innerHTML = "";
+empty.hidden = !!skill;
+count.hidden = !skill;
+clear.hidden = !skill;
+if (!skill) return;
+count.textContent = hits.length + (hits.length === 1 ? " match for " : " matches for ") + label;
+hits.forEach(function (el) {
+var li = document.createElement("li");
+var a = document.createElement("a");
+a.href = "#" + el.id;
+a.appendChild(document.createTextNode(el.getAttribute("data-label")));
+var kind = document.createElement("span");
+kind.textContent = el.getAttribute("data-kind");
+a.appendChild(kind);
+li.appendChild(a);
+list.appendChild(li);
+});
+}
+chips.forEach(function (c) {
+c.addEventListener("click", function () {
+var s = c.getAttribute("data-skill");
+if (s === current) show(null); else show(s, c.textContent);
+});
+});
+clear.addEventListener("click", function () { show(null); });
+})();
+</script>
 </body>
 </html>
