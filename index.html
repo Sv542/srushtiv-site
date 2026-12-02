@@ -210,6 +210,12 @@ text-decoration-thickness: 2px; text-underline-offset: 4px;
 }
 .links a:hover { color: var(--hibiscus); }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+/* Project pictures */
+.pic { background: var(--lagoon); border-radius: 12px; margin: -6px -8px 20px; padding: 10px; }
+.pic svg { display: block; width: 100%; height: auto; max-height: 190px; }
+.project.lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 8px 28px; align-items: center; }
+.project.lead .pic { background: var(--white); margin: 0; grid-column: 2; grid-row: 1 / span 4; }
+.project.lead > :not(.pic) { grid-column: 1; }
 /* Skills */
 .skills { margin: 0; display: grid; gap: 0; }
 .skills div {
@@ -271,6 +277,8 @@ body { font-size: 16px; }
 .when { padding-top: 0; }
 .skills div { grid-template-columns: 1fr; }
 .project { padding: 22px 20px 20px; }
+.project.lead { grid-template-columns: 1fr; }
+.project.lead .pic { grid-column: 1; grid-row: auto; margin-bottom: 14px; }
 .board { gap: 8px; }
 .card { font-size: 0.82rem; }
 .facts div { padding: 14px 20px; }
@@ -391,6 +399,7 @@ body { font-size: 16px; }
 <h2>Projects</h2>
 <div class="projects">
 <article class="project lead item" id="x-llmagent" data-label="LLM Agent and RAG Assistant" data-kind="Project" data-skills="python rag llm">
+<div class="pic"><svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="34" y="34" width="64" height="84" rx="8" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2" transform="rotate(-8 66 76)"/><rect x="44" y="30" width="64" height="84" rx="8" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2" transform="rotate(4 76 72)"/><rect x="38" y="32" width="64" height="84" rx="8" fill="#FFFFFF" stroke="#AD3A6A" stroke-width="2"/><rect x="48" y="46" width="44" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="59" width="36" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="72" width="44" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="85" width="28" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="98" width="40" height="6" rx="3" fill="#F4AEC8"/><path d="M116 75h30" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round"/><path d="M140 68l8 7-8 7" fill="none" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="178" cy="72" r="20" fill="#FFFFFF" stroke="#86A94B" stroke-width="5"/><path d="M193 87l13 13" stroke="#86A94B" stroke-width="6" stroke-linecap="round"/><path d="M214 75h18" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round"/><path d="M228 68l8 7-8 7" fill="none" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 44h46a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-24l-12 12v-12h-10a10 10 0 0 1-10-10V54a10 10 0 0 1 10-10z" fill="#3A0F23"/><rect x="254" y="58" width="40" height="6" rx="3" fill="#FAD4E1"/><rect x="254" y="71" width="30" height="6" rx="3" fill="#FAD4E1"/><rect x="254" y="84" width="36" height="6" rx="3" fill="#FAD4E1"/></svg></div>
 <h3>LLM Agent and RAG Assistant</h3>
 <p class="stack">Python, OpenAI, Azure OpenAI, Claude and Gemini APIs. Florida International University project.</p>
 <p class="what">A RAG agent for document Q&amp;A and tool calls that runs across four LLM APIs.</p>
@@ -398,6 +407,7 @@ body { font-size: 16px; }
 </article>
 <div class="pair">
 <article class="project item" id="x-raginterface" data-label="RAG Interface" data-kind="Project" data-skills="typescript react rag">
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="60" y="14" width="200" height="124" rx="12" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><circle cx="76" cy="28" r="4" fill="#F4AEC8"/><circle cx="90" cy="28" r="4" fill="#F4AEC8"/><circle cx="104" cy="28" r="4" fill="#86A94B"/><rect x="150" y="42" width="96" height="24" rx="12" fill="#AD3A6A"/><rect x="162" y="51" width="72" height="6" rx="3" fill="#FFFFFF"/><rect x="74" y="72" width="124" height="36" rx="12" fill="#FAD4E1"/><rect x="86" y="81" width="100" height="6" rx="3" fill="#AD3A6A"/><rect x="86" y="94" width="72" height="6" rx="3" fill="#AD3A6A"/><rect x="74" y="116" width="150" height="14" rx="7" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><circle cx="238" cy="123" r="8" fill="#86A94B"/></svg></div>
 <h3>RAG Interface</h3>
 <p class="stack">Next.js, TypeScript</p>
 <p class="what">A browser-based conversational interface for exploring retrieval-augmented generation, deployed on Vercel.</p>
@@ -407,6 +417,7 @@ body { font-size: 16px; }
 </ul>
 </article>
 <article class="project item" id="x-concept" data-label="Concept Simulator" data-kind="Project" data-skills="typescript react llm">
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><path d="M30 118h170M30 118V28" stroke="#AD3A6A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M30 78c14-44 28-44 42 0s28 44 42 0 28-44 42 0 28 44 42 0" fill="none" stroke="#86A94B" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="78" r="5" fill="#3A0F23"/><circle cx="156" cy="78" r="5" fill="#3A0F23"/><path d="M226 26h68" stroke="#3A0F23" stroke-width="4" stroke-linecap="round"/><path d="M260 26l-26 74" stroke="#F4AEC8" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="234" cy="100" r="11" fill="#FAD4E1" stroke="#F4AEC8" stroke-width="2"/><path d="M260 26l22 76" stroke="#AD3A6A" stroke-width="2.5"/><circle cx="282" cy="102" r="13" fill="#AD3A6A"/><path d="M244 122q16 10 30 2" fill="none" stroke="#3A0F23" stroke-width="2" stroke-linecap="round"/><path d="M270 119l5 5-7 2" fill="none" stroke="#3A0F23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <h3>Concept Simulator</h3>
 <p class="stack">TypeScript, React, Gemini API, Vercel</p>
 <p class="what">Turns PDFs, images, and text files into interactive simulations of physics, math, and algorithms using the Gemini API.</p>
@@ -415,11 +426,13 @@ body { font-size: 16px; }
 </ul>
 </article>
 <article class="project item" id="x-movie" data-label="Movie Review Chatbot" data-kind="Project" data-skills="python deeplearning">
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><text x="34" y="52" font-family="sans-serif" font-size="13" font-weight="600" fill="#3A0F23">16-bit</text><rect x="86" y="38" width="200" height="20" rx="10" fill="#F4AEC8"/><text x="34" y="92" font-family="sans-serif" font-size="13" font-weight="600" fill="#3A0F23">4-bit</text><rect x="86" y="78" width="200" height="20" rx="10" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><rect x="86" y="78" width="50" height="20" rx="10" fill="#86A94B"/><text x="86" y="126" font-family="sans-serif" font-size="12" fill="#AD3A6A">model-weight memory, about 75% less</text></svg></div>
 <h3>Movie Review Chatbot</h3>
 <p class="stack">Python, Hugging Face Transformers, PEFT, QLoRA</p>
 <p class="what">A transformer LLM fine-tuned with 4-bit QLoRA, which cut model-weight memory by about 75% versus 16-bit weights. Responses were scored for relevance and coherence.</p>
 </article>
 <article class="project item" id="x-medical" data-label="Medical Report Generator" data-kind="Project" data-skills="python deeplearning">
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="40" y="18" width="96" height="114" rx="10" fill="#3A0F23"/><path d="M88 34v82" stroke="#FAD4E1" stroke-width="4" stroke-linecap="round"/><path d="M88 46c-14-8-28-4-34 8M88 46c14-8 28-4 34 8" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M88 62c-14-8-28-4-34 9M88 62c14-8 28-4 34 9" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M88 78c-14-8-28-4-34 10M88 78c14-8 28-4 34 10" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M88 94c-14-8-28-4-34 11M88 94c14-8 28-4 34 11" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M150 75h30" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round"/><path d="M174 68l8 7-8 7" fill="none" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="198" y="22" width="84" height="106" rx="8" fill="#FFFFFF" stroke="#AD3A6A" stroke-width="2"/><rect x="210" y="38" width="60" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="51" width="48" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="64" width="60" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="77" width="40" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="90" width="54" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="103" width="30" height="6" rx="3" fill="#F4AEC8"/><circle cx="266" cy="112" r="9" fill="#86A94B"/><path d="M262 112l3 3 6-6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
 <h3>Medical Report Generator</h3>
 <p class="stack">Python, Flask, CNN encoder, Transformer decoder. Undergraduate capstone.</p>
 <p class="what">A Flask app serving a CNN encoder-decoder model that drafts radiology reports from paired chest X-rays.</p>
