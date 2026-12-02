@@ -141,6 +141,23 @@ background: var(--hibiscus); color: var(--white); border-radius: 999px; padding:
 .hero h1 span:nth-child(2) { animation-delay: 0.08s; }
 .hero h1 span:nth-child(3) { animation-delay: 0.16s; }
 @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
+/* Match the pairs */
+.game-intro { margin: 0 0 18px; max-width: 60ch; color: var(--ink-soft); }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 520px; }
+.card {
+font: inherit; font-family: var(--display); font-weight: 600; font-size: 0.98rem; cursor: pointer;
+aspect-ratio: 4 / 3; border-radius: 12px; border: 0; padding: 4px;
+background: var(--lagoon); color: transparent; transition: background 0.2s, color 0.2s, transform 0.2s;
+background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.22) 0 5px, transparent 6px);
+}
+.card:hover { background-color: var(--lagoon-deep); }
+.card.up { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--lagoon); cursor: default; }
+.card.done { background: var(--foam); color: var(--lagoon-deep); box-shadow: inset 0 0 0 2px var(--hibiscus); transform: scale(0.96); }
+.game-status { margin: 16px 0 0; min-height: 1.6em; font-weight: 500; }
+.game-status a { color: var(--lagoon-deep); text-decoration-color: var(--hibiscus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.again { font: inherit; font-size: 0.92rem; margin-top: 8px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--lagoon-deep); text-decoration: underline; text-decoration-color: var(--hibiscus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.bit { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 20; animation: fall 1.4s ease-in forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 70vh) rotate(540deg); opacity: 0; } }
 /* Sections */
 section.block { padding: 84px 0 0; }
 .cols { display: grid; grid-template-columns: 220px 1fr; gap: 24px 56px; }
@@ -254,9 +271,11 @@ body { font-size: 16px; }
 .when { padding-top: 0; }
 .skills div { grid-template-columns: 1fr; }
 .project { padding: 22px 20px 20px; }
+.board { gap: 8px; }
+.card { font-size: 0.82rem; }
 .facts div { padding: 14px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } .item, .tiles i, .chip { transition: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } .item, .tiles i, .chip, .card { transition: none; } .bit { display: none; } }
 </style>
 </head>
 <body>
@@ -439,6 +458,17 @@ body { font-size: 16px; }
 </ul>
 </div>
 </section>
+<section class="block" id="break">
+<div class="wrap cols">
+<h2>Take a break</h2>
+<div>
+<p class="game-intro">Six skills, twelve cards. Flip two at a time and match the pairs.</p>
+<div class="board" role="group" aria-label="Match the pairs game"></div>
+<p class="game-status" aria-live="polite"></p>
+<button type="button" class="again" hidden>Play again</button>
+</div>
+</div>
+</section>
 </main>
 <footer class="contact" id="contact">
 <div class="wrap">
@@ -500,6 +530,80 @@ if (s === current) show(null); else show(s, c.textContent);
 });
 });
 clear.addEventListener("click", function () { show(null); });
+})();
+</script>
+<script>
+(function () {
+var names = ["Python", "React", "SQL", "RAG", "APIs", "TypeScript"];
+var board = document.querySelector(".board");
+var status = document.querySelector(".game-status");
+var again = document.querySelector(".again");
+var open = [], moves = 0, found = 0, locked = false;
+function confetti() {
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+var colors = ["#E23D6D", "#0B5D5E", "#D5E8E4", "#0F2A2E"];
+for (var i = 0; i < 36; i++) {
+var b = document.createElement("i");
+b.className = "bit";
+b.style.left = (10 + Math.random() * 80) + "vw";
+b.style.top = "-12px";
+b.style.background = colors[i % colors.length];
+b.style.setProperty("--dx", (Math.random() * 160 - 80) + "px");
+b.style.animationDelay = (Math.random() * 0.4) + "s";
+document.body.appendChild(b);
+setTimeout((function (el) { return function () { el.remove(); }; })(b), 2200);
+}
+}
+function flip(card) {
+if (locked || card.classList.contains("up") || card.classList.contains("done")) return;
+card.classList.add("up");
+card.setAttribute("aria-label", card.getAttribute("data-name"));
+open.push(card);
+if (open.length < 2) return;
+moves++;
+var a = open[0], b = open[1];
+open = [];
+if (a.getAttribute("data-name") === b.getAttribute("data-name")) {
+a.classList.add("done"); b.classList.add("done");
+found++;
+if (found === names.length) {
+status.innerHTML = "All six matched in " + moves + " moves. Matching is kind of my thing. <a href=\"mailto:srushtiv0000@gmail.com\">Say hello</a>";
+again.hidden = false;
+confetti();
+} else {
+status.textContent = found + " of " + names.length + " pairs found.";
+}
+} else {
+locked = true;
+setTimeout(function () {
+[a, b].forEach(function (c) { c.classList.remove("up"); c.setAttribute("aria-label", "Hidden card"); });
+locked = false;
+}, 750);
+}
+}
+function deal() {
+var deck = names.concat(names);
+for (var i = deck.length - 1; i > 0; i--) {
+var j = Math.floor(Math.random() * (i + 1));
+var t = deck[i]; deck[i] = deck[j]; deck[j] = t;
+}
+board.innerHTML = "";
+open = []; moves = 0; found = 0; locked = false;
+status.textContent = "";
+again.hidden = true;
+deck.forEach(function (name) {
+var c = document.createElement("button");
+c.type = "button";
+c.className = "card";
+c.textContent = name;
+c.setAttribute("data-name", name);
+c.setAttribute("aria-label", "Hidden card");
+c.addEventListener("click", function () { flip(c); });
+board.appendChild(c);
+});
+}
+again.addEventListener("click", deal);
+deal();
 })();
 </script>
 </body>
