@@ -10,13 +10,13 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
 --paper: #FBFBF9; --white: #FFFFFF; --ink: #1F1A1D; --soft: #6A6166;
 --matcha: #6E8F3B; --matcha-deep: #4F6B25; --matcha-tint: #EAF1DC;
 --blush: #F8D7E1; --blush-tint: #FCEEF2; --rose: #A8436B; --rule: #E6E1E3;
---display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+--display: "Instrument Serif", "Iowan Old Style", Georgia, "Times New Roman", serif;
 --body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 }
 * { box-sizing: border-box; }
@@ -27,12 +27,12 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--rose); outline-
 .wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
 .skip { position: absolute; left: -999px; top: 0; background: var(--white); padding: 10px 14px; z-index: 30; }
 .skip:focus { left: 12px; top: 12px; }
-h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
+h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em; margin: 0; } h3 { font-family: var(--body); letter-spacing: -0.01em; margin: 0; }
 .ulink { color: var(--matcha-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--blush); text-decoration-thickness: 3px; text-underline-offset: 4px; }
 .ulink:hover { text-decoration-color: var(--matcha); }
 /* Top bar */
 .top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; }
-.name-mark { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.name-mark { font-family: var(--display); font-weight: 400; font-size: 1.4rem; text-decoration: none; }
 .top ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; font-size: 0.95rem; }
 .top nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
 .top nav a:hover { border-bottom-color: var(--matcha); }
@@ -42,11 +42,11 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
 .hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr); gap: 56px; align-items: center; padding-top: 44px; padding-bottom: 72px; }
 .kicker { margin: 0 0 18px; font-weight: 500; color: var(--matcha-deep); display: flex; align-items: center; gap: 10px; }
 .kicker::before { content: ""; width: 34px; height: 3px; border-radius: 2px; background: var(--matcha); }
-.hero h1 { font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.035em; margin-bottom: 26px; }
+.hero h1 { font-weight: 400; font-size: clamp(3rem, 6.6vw, 5.2rem); line-height: 0.98; letter-spacing: -0.02em; margin-bottom: 26px; }
 .hero h1 span { display: block; animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 span:nth-child(2) { animation-delay: 0.08s; }
 .hero h1 span:nth-child(3) { animation-delay: 0.16s; }
-.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--blush) 62%); }
+.hero h1 em { font-style: normal; }
 @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
 .lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; max-width: 54ch; margin: 0 0 30px; color: #3F373B; }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; }
@@ -55,13 +55,13 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
 .btn.solid:hover { background: var(--matcha-deep); border-color: var(--matcha-deep); }
 .btn.line:hover { background: var(--white); }
 /* Race bib */
-.bib { position: relative; background: var(--white); border: 2px solid var(--ink); border-radius: 14px; padding: 0 0 6px; transform: rotate(2deg); box-shadow: 12px 12px 0 var(--blush); animation: pin 0.7s 0.25s cubic-bezier(.2,.7,.2,1) both; }
-@keyframes pin { from { opacity: 0; transform: rotate(7deg) translateY(-14px); } to { opacity: 1; transform: rotate(2deg); } }
-.bib::before, .bib::after, .bib .pins::before, .bib .pins::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.bib { position: relative; background: var(--white); border: 1px solid var(--ink); border-radius: 6px; padding: 0 0 6px; box-shadow: 0 22px 44px -26px rgba(31,26,29,0.4); animation: pin 0.7s 0.25s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pin { from { opacity: 0; transform: translateY(-10px); } to { opacity: 1; transform: none; } }
+.bib::before, .bib::after, .bib .pins::before, .bib .pins::after { content: ""; position: absolute; width: 7px; height: 7px; border-radius: 50%; background: var(--paper); border: 1px solid var(--ink); }
 .bib::before { top: 10px; left: 10px; } .bib::after { top: 10px; right: 10px; }
 .bib .pins::before { bottom: 10px; left: 10px; } .bib .pins::after { bottom: 10px; right: 10px; }
-.bib-top { margin: 0; padding: 12px 34px 10px; text-align: center; background: var(--matcha); color: var(--white); font-weight: 600; font-size: 0.92rem; border-radius: 11px 11px 0 0; }
-.bib-name { margin: 0; text-align: center; font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.6rem); letter-spacing: -0.03em; line-height: 1; padding: 22px 16px 18px; border-bottom: 2px dashed var(--rule); }
+.bib-top { margin: 0; padding: 12px 34px 10px; text-align: center; background: var(--matcha); color: var(--white); font-weight: 600; font-size: 0.92rem; border-radius: 5px 5px 0 0; }
+.bib-name { margin: 0; text-align: center; font-family: var(--display); font-weight: 400; font-size: clamp(3.2rem, 5.6vw, 4.2rem); letter-spacing: -0.01em; line-height: 1; padding: 22px 16px 18px; border-bottom: 1px solid var(--rule); }
 .bib dl { margin: 0; padding: 6px 30px 22px; }
 .bib dl div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
 .bib dl div:last-child { border-bottom: 0; }
@@ -70,7 +70,7 @@ h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
 /* Skill filter strip */
 .filter { background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
 .filter-in { display: grid; grid-template-columns: 220px 1fr; gap: 14px 40px; padding-top: 26px; padding-bottom: 26px; align-items: start; }
-.filter h2 { font-size: 1.25rem; line-height: 1.15; }
+.filter h2 { font-size: 1.6rem; line-height: 1.1; }
 .filter-help { margin: 6px 0 0; color: var(--soft); font-size: 0.92rem; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer; background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 999px; padding: 7px 14px; transition: background 0.15s, border-color 0.15s, color 0.15s; }
@@ -89,16 +89,16 @@ body.matching .item:not(.hit) { opacity: 0.35; }
 body.matching .item.hit h3::after { content: "Match"; font-family: var(--body); font-size: 0.74rem; font-weight: 600; letter-spacing: 0; background: var(--blush); color: var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px; }
 /* Sections */
 .block { padding-top: 88px; }
-.block > .wrap > h2, .two h2 { font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; margin-bottom: 8px; }
+.block > .wrap > h2, .two h2 { font-weight: 400; font-size: clamp(2.3rem, 4vw, 3.2rem); line-height: 1.05; margin-bottom: 8px; }
 .sub { margin: 0 0 36px; color: var(--soft); max-width: 60ch; }
 /* Experience as a route */
 .route { list-style: none; margin: 0; padding: 0 0 0 44px; position: relative; }
-.route::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 34px; border-left: 3px dashed var(--matcha); transform-origin: top; }
+.route::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 34px; border-left: 1px solid var(--matcha); transform-origin: top; }
 .route > li { position: relative; padding: 0 0 40px; }
-.route > li::before { content: ""; position: absolute; left: -42px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 3px solid var(--matcha); }
+.route > li::before { content: ""; position: absolute; left: -37px; top: 8px; width: 13px; height: 13px; border-radius: 50%; background: var(--paper); border: 1.5px solid var(--matcha); }
 .route > li.now::before { background: var(--blush); border-color: var(--ink); box-shadow: 0 0 0 5px var(--blush-tint); }
 .when { display: inline-block; font-size: 0.86rem; font-weight: 500; color: var(--matcha-deep); background: var(--matcha-tint); border-radius: 999px; padding: 2px 11px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
-.route h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.2; }
+.route h3 { font-weight: 600; font-size: 1.2rem; line-height: 1.2; }
 .where { margin: 2px 0 10px; color: var(--soft); }
 .route ul { margin: 0; padding-left: 1.1em; max-width: 72ch; list-style: disc; }
 .route ul li { margin-bottom: 7px; }
@@ -106,16 +106,16 @@ body.matching .item.hit h3::after { content: "Match"; font-family: var(--body); 
 .route > li.start { padding-bottom: 0; color: var(--soft); font-size: 0.95rem; }
 .route > li.start::before { background: var(--matcha); }
 /* Projects as rows */
-.projects { border-top: 2px solid var(--ink); }
+.projects { border-top: 1px solid var(--ink); }
 .project { display: grid; grid-template-columns: 300px 1fr; gap: 12px 40px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--rule); }
 .project:nth-child(even) { grid-template-columns: 1fr 300px; }
 .project:nth-child(even) .pic { order: 2; }
-.pic { background: var(--blush-tint); border-radius: 16px; padding: 14px; }
+.pic { background: var(--blush-tint); border-radius: 6px; padding: 14px; }
 .project:nth-child(even) .pic { background: var(--matcha-tint); }
 .pic svg { display: block; width: 100%; height: auto; }
 .pic .scan { animation: scan 3.4s ease-in-out infinite; }
 @keyframes scan { 50% { transform: translateY(74px); } }
-.project h3 { font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin-bottom: 4px; }
+.project h3 { font-weight: 600; font-size: 1.25rem; line-height: 1.2; margin-bottom: 4px; }
 .stack { margin: 0 0 10px; color: var(--soft); font-size: 0.95rem; }
 .what { margin: 0 0 8px; max-width: 62ch; }
 .links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none; }
@@ -123,21 +123,21 @@ body.matching .item.hit h3::after { content: "Match"; font-family: var(--body); 
 .two { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; }
 .skills { margin: 22px 0 0; }
 .skills div { padding: 14px 0; border-bottom: 1px solid var(--rule); }
-.skills div:first-child { border-top: 2px solid var(--ink); }
+.skills div:first-child { border-top: 1px solid var(--ink); }
 .skills dt { font-weight: 600; margin-bottom: 2px; }
 .skills dd { margin: 0; color: var(--soft); }
-.schools { list-style: none; margin: 22px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.schools { list-style: none; margin: 22px 0 0; padding: 0; border-top: 1px solid var(--ink); }
 .schools li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
-.schools h3 { font-weight: 600; font-size: 1.12rem; margin-bottom: 2px; }
+.schools h3 { font-weight: 600; font-size: 1.05rem; margin-bottom: 2px; }
 .schools p { margin: 0; color: var(--soft); }
 .schools p.degree { color: var(--ink); }
 /* Matcha break */
-.break { background: var(--matcha-tint); border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
-.break h2 { font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+.break { background: var(--matcha-tint); border-radius: 8px; padding: 40px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
+.break h2 { font-weight: 400; font-size: clamp(2rem, 3.4vw, 2.8rem); line-height: 1.05; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
 .break h2 svg { width: 46px; height: 46px; flex: none; }
 .game-intro { margin: 0; color: #3F4A2C; max-width: 40ch; }
 .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
-.card { font: inherit; font-family: var(--display); font-weight: 600; font-size: 0.95rem; cursor: pointer; aspect-ratio: 3 / 2; border-radius: 12px; border: 0; padding: 4px; background: var(--matcha); color: transparent; transition: background 0.2s, color 0.2s, transform 0.2s; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.55) 0 5px, transparent 6px); }
+.card { font: inherit; font-weight: 600; font-size: 0.88rem; cursor: pointer; aspect-ratio: 3 / 2; border-radius: 6px; border: 0; padding: 4px; background: var(--matcha); color: transparent; transition: background 0.2s, color 0.2s, transform 0.2s; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.55) 0 5px, transparent 6px); }
 .card:hover { background-color: var(--matcha-deep); }
 .card.up { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--matcha); cursor: default; }
 .card.done { background: var(--blush); color: var(--ink); box-shadow: inset 0 0 0 2px var(--rose); transform: scale(0.96); }
@@ -147,12 +147,12 @@ body.matching .item.hit h3::after { content: "Match"; font-family: var(--body); 
 @keyframes fall { to { transform: translate(var(--dx), 70vh) rotate(540deg); opacity: 0; } }
 /* Finish line */
 .contact { margin-top: 96px; background: var(--ink); color: var(--white); padding: 0 0 40px; }
-.finish { height: 22px; background: repeating-conic-gradient(var(--white) 0 25%, var(--ink) 0 50%) 0 0 / 22px 22px; }
+.finish { height: 4px; background: var(--matcha); }
 .contact .wrap { padding-top: 64px; }
-.finish-tag { display: inline-block; margin: 0 0 16px; font-size: 0.88rem; font-weight: 500; color: var(--ink); background: var(--blush); border-radius: 999px; padding: 3px 12px; }
-.contact h2 { font-weight: 700; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 18px; max-width: 18ch; }
+.finish-tag { display: none; margin: 0 0 16px; font-size: 0.88rem; font-weight: 500; color: var(--ink); background: var(--blush); border-radius: 999px; padding: 3px 12px; }
+.contact h2 { font-weight: 400; font-size: clamp(2.5rem, 5.6vw, 4rem); letter-spacing: -0.02em; line-height: 1.02; margin-bottom: 18px; max-width: 18ch; }
 .contact p.say { max-width: 54ch; color: #D8D0D4; margin: 0 0 28px; }
-.mail { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 3.2vw, 2rem); letter-spacing: -0.02em; color: var(--white); text-decoration: underline; text-decoration-color: var(--matcha); text-decoration-thickness: 3px; text-underline-offset: 7px; overflow-wrap: anywhere; }
+.mail { font-family: var(--display); font-weight: 400; font-size: clamp(1.5rem, 3.6vw, 2.4rem); letter-spacing: 0; color: var(--white); text-decoration: underline; text-decoration-color: var(--matcha); text-decoration-thickness: 3px; text-underline-offset: 7px; overflow-wrap: anywhere; }
 .mail:hover { color: var(--blush); }
 .elsewhere { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 38px 0 0; }
 .elsewhere a { text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 2px; }
@@ -375,7 +375,7 @@ html { scroll-behavior: auto; }
 </li>
 <li>
 <h3>Siddaganga Institute of Technology, India</h3>
-<p class="degree">Bachelor of Engineering in Computer Science and Engineering, Aug 2023. GPA 7.8 out of 10.0.</p>
+<p class="degree">Bachelor of Engineering in Computer Science and Engineering, June 2023. GPA 7.8 out of 10.0.</p>
 </li>
 </ul>
 </div>
@@ -398,7 +398,7 @@ html { scroll-behavior: auto; }
 <footer class="contact" id="contact">
 <div class="finish" aria-hidden="true"></div>
 <div class="wrap">
-<p class="finish-tag">Finish line</p>
+<p class="finish-tag" hidden>Finish line</p>
 <h2>Hiring for a software engineering role?</h2>
 <p class="say">I'm in Miami and open to backend, full-stack and applied AI roles across the United States. Email is the fastest way to reach me. Off the clock, you'll find me with a matcha or out on a good run.</p>
 <a class="mail" href="mailto:srushtiv0000@gmail.com">srushtiv0000@gmail.com</a>
