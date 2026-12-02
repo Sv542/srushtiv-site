@@ -13,15 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
---paper: #F2F6F5;
+--paper: #FFF5F8;
 --white: #FFFFFF;
---ink: #0F2A2E;
---ink-soft: #46605F;
---lagoon: #0B5D5E;
---lagoon-deep: #084647;
---foam: #D5E8E4;
---hibiscus: #E23D6D;
---rule: #C9DAD6;
+--ink: #3A0F23;
+--ink-soft: #7A4A5E;
+--lagoon: #C4206A;
+--lagoon-deep: #9C1452;
+--foam: #FBD9E5;
+--hibiscus: #86A94B;
+--rule: #F0C9D7;
 --display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 --body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 --wrap: 1080px;
@@ -79,7 +79,7 @@ font-size: clamp(1.05rem, 1.6vw, 1.25rem);
 line-height: 1.55;
 max-width: 56ch;
 margin: 0 0 34px;
-color: #E4F1EE;
+color: #FFE9F1;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
 .btn {
@@ -91,13 +91,13 @@ border: 2px solid var(--white);
 .btn.solid:hover { background: var(--foam); border-color: var(--foam); }
 .btn.line:hover { background: var(--lagoon-deep); }
 .facts {
-display: grid; grid-template-columns: repeat(3, 1fr);
+display: grid; grid-template-columns: 1.15fr 0.7fr 1.3fr 1fr;
 background: var(--lagoon-deep);
 margin: 0; padding: 0;
 }
 .facts div { padding: 22px 28px 24px; border-left: 1px solid rgba(255,255,255,0.16); }
 .facts div:first-child { border-left: 0; }
-.facts dt { font-size: 0.85rem; color: #A9CFC9; margin-bottom: 4px; }
+.facts dt { font-size: 0.85rem; color: #F7BBD0; margin-bottom: 4px; }
 .facts dd { margin: 0; font-weight: 500; line-height: 1.4; }
 /* Hero layout and the skill matcher */
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); gap: 48px; align-items: start; }
@@ -135,7 +135,7 @@ body.matching .item:not(.hit) { opacity: 0.38; }
 body.matching .project.hit { box-shadow: 0 0 0 3px var(--hibiscus); border-color: transparent; }
 body.matching .timeline > .hit h3::after {
 content: "Match"; font-family: var(--body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0;
-background: var(--hibiscus); color: var(--white); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px;
+background: var(--hibiscus); color: var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px;
 }
 .hero h1 span { display: block; animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 span:nth-child(2) { animation-delay: 0.08s; }
@@ -143,10 +143,10 @@ background: var(--hibiscus); color: var(--white); border-radius: 999px; padding:
 @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
 /* Match the pairs */
 .game-intro { margin: 0 0 18px; max-width: 60ch; color: var(--ink-soft); }
-.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 520px; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 540px; }
 .card {
 font: inherit; font-family: var(--display); font-weight: 600; font-size: 0.98rem; cursor: pointer;
-aspect-ratio: 4 / 3; border-radius: 12px; border: 0; padding: 4px;
+aspect-ratio: 3 / 2; border-radius: 12px; border: 0; padding: 4px;
 background: var(--lagoon); color: transparent; transition: background 0.2s, color 0.2s, transform 0.2s;
 background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.22) 0 5px, transparent 6px);
 }
@@ -194,7 +194,7 @@ display: list-item; padding: 0; margin: 0 0 8px; border: 0;
 background: var(--white); border: 1px solid var(--rule); border-radius: 14px;
 padding: 26px 28px 24px;
 }
-.project.lead { background: var(--foam); border-color: #B9D6D0; }
+.project.lead { background: var(--foam); border-color: #F3B6CC; }
 .project h3 {
 font-family: var(--display); font-weight: 600; font-size: 1.35rem;
 letter-spacing: -0.015em; margin: 0 0 4px; line-height: 1.2;
@@ -235,7 +235,7 @@ font-family: var(--display); font-weight: 700;
 font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.02;
 margin: 0 0 18px; max-width: 18ch;
 }
-.contact p { max-width: 54ch; color: #C7D8D5; margin: 0 0 30px; }
+.contact p { max-width: 54ch; color: #EBCDD8; margin: 0 0 30px; }
 .mail {
 font-family: var(--display); font-weight: 600;
 font-size: clamp(1.2rem, 3.2vw, 2rem); letter-spacing: -0.02em;
@@ -243,11 +243,11 @@ color: var(--white); text-decoration: underline;
 text-decoration-color: var(--hibiscus); text-decoration-thickness: 3px; text-underline-offset: 7px;
 overflow-wrap: anywhere;
 }
-.mail:hover { color: #FFD3E0; }
+.mail:hover { color: #DDEBC4; }
 .elsewhere { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 40px 0 0; }
 .elsewhere a { text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 2px; }
 .elsewhere a:hover { border-bottom-color: var(--hibiscus); }
-.fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #9DB5B1; }
+.fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #C9A3B3; }
 @media (max-width: 960px) {
 .hero { grid-template-columns: 1fr; gap: 0; }
 .actions { margin-bottom: 36px; }
@@ -331,6 +331,7 @@ body { font-size: 16px; }
 <div><dt>Now</dt><dd>Backend Engineering Intern at Matchy Matchy Inc.</dd></div>
 <div><dt>Based in</dt><dd>Miami, FL</dd></div>
 <div><dt>Looking for</dt><dd>Backend, full-stack and applied AI roles in the United States</dd></div>
+<div><dt>Runs on</dt><dd>Matcha and a good run</dd></div>
 </dl>
 </div>
 </div>
@@ -462,7 +463,7 @@ body { font-size: 16px; }
 <div class="wrap cols">
 <h2>Take a break</h2>
 <div>
-<p class="game-intro">Six skills, twelve cards. Flip two at a time and match the pairs.</p>
+<p class="game-intro">Six skills, plus matcha and a good run. Flip two cards at a time and match the pairs.</p>
 <div class="board" role="group" aria-label="Match the pairs game"></div>
 <p class="game-status" aria-live="polite"></p>
 <button type="button" class="again" hidden>Play again</button>
@@ -473,7 +474,7 @@ body { font-size: 16px; }
 <footer class="contact" id="contact">
 <div class="wrap">
 <h2>Hiring for a software engineering role?</h2>
-<p>I'm in Miami and open to backend, full-stack and applied AI roles across the United States. Email is the fastest way to reach me.</p>
+<p>I'm in Miami and open to backend, full-stack and applied AI roles across the United States. Email is the fastest way to reach me. Off the clock, you'll find me with a matcha or out on a good run.</p>
 <a class="mail" href="mailto:srushtiv0000@gmail.com">srushtiv0000@gmail.com</a>
 <ul class="elsewhere">
 <li><a href="https://www.linkedin.com/in/srushti-visweswaraiah">LinkedIn</a></li>
@@ -534,14 +535,14 @@ clear.addEventListener("click", function () { show(null); });
 </script>
 <script>
 (function () {
-var names = ["Python", "React", "SQL", "RAG", "APIs", "TypeScript"];
+var names = ["Python", "React", "SQL", "RAG", "APIs", "TypeScript", "Matcha", "Running"];
 var board = document.querySelector(".board");
 var status = document.querySelector(".game-status");
 var again = document.querySelector(".again");
 var open = [], moves = 0, found = 0, locked = false;
 function confetti() {
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var colors = ["#E23D6D", "#0B5D5E", "#D5E8E4", "#0F2A2E"];
+var colors = ["#C4206A", "#86A94B", "#FBD9E5", "#F48FB1"];
 for (var i = 0; i < 36; i++) {
 var b = document.createElement("i");
 b.className = "bit";
@@ -567,7 +568,7 @@ if (a.getAttribute("data-name") === b.getAttribute("data-name")) {
 a.classList.add("done"); b.classList.add("done");
 found++;
 if (found === names.length) {
-status.innerHTML = "All six matched in " + moves + " moves. Matching is kind of my thing. <a href=\"mailto:srushtiv0000@gmail.com\">Say hello</a>";
+status.innerHTML = "All eight matched in " + moves + " moves. Matching is kind of my thing. <a href=\"mailto:srushtiv0000@gmail.com\">Say hello</a>";
 again.hidden = false;
 confetti();
 } else {
