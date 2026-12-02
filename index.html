@@ -13,15 +13,15 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
---paper: #FFF9FB;
+--paper: #FFFFFF;
 --white: #FFFFFF;
---ink: #3A0F23;
---ink-soft: #7A4A5E;
---lagoon: #FAD4E1;
---lagoon-deep: #AD3A6A;
---foam: #FDE8EF;
---hibiscus: #86A94B;
---rule: #F3D3DE;
+--ink: #241A20;
+--ink-soft: #65555D;
+--lagoon: #FBE7EE;
+--lagoon-deep: #A8436B;
+--foam: #FBF1F4;
+--hibiscus: #7E9F47;
+--rule: #EADFE3;
 --display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 --body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 --wrap: 1080px;
@@ -50,7 +50,7 @@ background: var(--white); color: var(--ink); padding: 10px 14px; z-index: 10;
 }
 .skip:focus { left: 12px; top: 12px; }
 /* Header and hero share the lagoon band */
-.band { background: var(--lagoon); color: var(--ink); }
+.band { background: #FAF6F7; color: var(--ink); }
 .top {
 display: flex; align-items: center; justify-content: space-between;
 gap: 20px; padding-top: 22px; padding-bottom: 22px;
@@ -79,7 +79,7 @@ font-size: clamp(1.05rem, 1.6vw, 1.25rem);
 line-height: 1.55;
 max-width: 56ch;
 margin: 0 0 34px;
-color: #5E2B42;
+color: #4A3A42;
 }
 .actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
 .btn {
@@ -92,12 +92,12 @@ border: 2px solid var(--ink);
 .btn.line:hover { background: var(--white); }
 .facts {
 display: grid; grid-template-columns: 1.15fr 0.7fr 1.3fr 1fr;
-background: #F6C2D5;
+background: #F2E9EC;
 margin: 0; padding: 0;
 }
 .facts div { padding: 22px 28px 24px; border-left: 1px solid rgba(58,15,35,0.14); }
 .facts div:first-child { border-left: 0; }
-.facts dt { font-size: 0.85rem; color: #8A4A66; margin-bottom: 4px; }
+.facts dt { font-size: 0.85rem; color: #6E5762; margin-bottom: 4px; }
 .facts dd { margin: 0; font-weight: 500; line-height: 1.4; }
 /* Hero layout and the skill matcher */
 .hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); gap: 48px; align-items: start; }
@@ -106,7 +106,7 @@ margin: 0; padding: 0;
 .matcher {
 position: relative; background: var(--paper); color: var(--ink);
 border-radius: 18px; padding: 26px 24px 22px; margin-bottom: 56px;
-box-shadow: 10px 10px 0 var(--hibiscus);
+box-shadow: 10px 10px 0 #F4C6D6; border: 1px solid var(--rule);
 }
 .matcher h2 { font-family: var(--display); font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; padding-right: 64px; }
 .matcher-help { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
@@ -194,7 +194,7 @@ display: list-item; padding: 0; margin: 0 0 8px; border: 0;
 background: var(--white); border: 1px solid var(--rule); border-radius: 14px;
 padding: 26px 28px 24px;
 }
-.project.lead { background: var(--foam); border-color: #F3B6CC; }
+.project.lead { background: var(--foam); border-color: #EAD3DB; }
 .project h3 {
 font-family: var(--display); font-weight: 600; font-size: 1.35rem;
 letter-spacing: -0.015em; margin: 0 0 4px; line-height: 1.2;
@@ -213,6 +213,8 @@ text-decoration-thickness: 2px; text-underline-offset: 4px;
 /* Project pictures */
 .pic { background: var(--lagoon); border-radius: 12px; margin: -6px -8px 20px; padding: 10px; }
 .pic svg { display: block; width: 100%; height: auto; max-height: 190px; }
+.pic .scan { animation: scan 3.4s ease-in-out infinite; }
+@keyframes scan { 50% { transform: translateY(74px); } }
 .project.lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 8px 28px; align-items: center; }
 .project.lead .pic { background: var(--white); margin: 0; grid-column: 2; grid-row: 1 / span 4; }
 .project.lead > :not(.pic) { grid-column: 1; }
@@ -241,7 +243,7 @@ font-family: var(--display); font-weight: 700;
 font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.02;
 margin: 0 0 18px; max-width: 18ch;
 }
-.contact p { max-width: 54ch; color: #EBCDD8; margin: 0 0 30px; }
+.contact p { max-width: 54ch; color: #D9CDD2; margin: 0 0 30px; }
 .mail {
 font-family: var(--display); font-weight: 600;
 font-size: clamp(1.2rem, 3.2vw, 2rem); letter-spacing: -0.02em;
@@ -253,7 +255,7 @@ overflow-wrap: anywhere;
 .elsewhere { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 40px 0 0; }
 .elsewhere a { text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 2px; }
 .elsewhere a:hover { border-bottom-color: var(--hibiscus); }
-.fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #C9A3B3; }
+.fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #A8979E; }
 @media (max-width: 960px) {
 .hero { grid-template-columns: 1fr; gap: 0; }
 .actions { margin-bottom: 36px; }
@@ -283,7 +285,7 @@ body { font-size: 16px; }
 .card { font-size: 0.82rem; }
 .facts div { padding: 14px 20px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } .item, .tiles i, .chip, .card { transition: none; } .bit { display: none; } }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } .item, .tiles i, .chip, .card { transition: none; } .bit { display: none; } .pic .scan { animation: none; } }
 </style>
 </head>
 <body>
@@ -432,7 +434,7 @@ body { font-size: 16px; }
 <p class="what">A transformer LLM fine-tuned with 4-bit QLoRA, which cut model-weight memory by about 75% versus 16-bit weights. Responses were scored for relevance and coherence.</p>
 </article>
 <article class="project item" id="x-medical" data-label="Medical Report Generator" data-kind="Project" data-skills="python deeplearning">
-<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="40" y="18" width="96" height="114" rx="10" fill="#3A0F23"/><path d="M88 34v82" stroke="#FAD4E1" stroke-width="4" stroke-linecap="round"/><path d="M88 46c-14-8-28-4-34 8M88 46c14-8 28-4 34 8" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M88 62c-14-8-28-4-34 9M88 62c14-8 28-4 34 9" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M88 78c-14-8-28-4-34 10M88 78c14-8 28-4 34 10" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M88 94c-14-8-28-4-34 11M88 94c14-8 28-4 34 11" fill="none" stroke="#FAD4E1" stroke-width="3" stroke-linecap="round"/><path d="M150 75h30" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round"/><path d="M174 68l8 7-8 7" fill="none" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><rect x="198" y="22" width="84" height="106" rx="8" fill="#FFFFFF" stroke="#AD3A6A" stroke-width="2"/><rect x="210" y="38" width="60" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="51" width="48" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="64" width="60" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="77" width="40" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="90" width="54" height="6" rx="3" fill="#F4AEC8"/><rect x="210" y="103" width="30" height="6" rx="3" fill="#F4AEC8"/><circle cx="266" cy="112" r="9" fill="#86A94B"/><path d="M262 112l3 3 6-6" fill="none" stroke="#FFFFFF" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="112" y="12" width="96" height="120" rx="14" fill="#FFFFFF" stroke="#3A0F23" stroke-width="2.5"/><ellipse cx="143" cy="72" rx="14" ry="30" fill="#AD3A6A" opacity="0.5" transform="rotate(4 143 72)"/><ellipse cx="177" cy="72" rx="14" ry="30" fill="#AD3A6A" opacity="0.5" transform="rotate(-4 177 72)"/><rect class="scan" x="102" y="34" width="116" height="3" rx="1.5" fill="#86A94B"/><rect x="204" y="104" width="108" height="28" rx="14" fill="#FFFFFF" stroke="#EADFE3" stroke-width="1.5"/><text x="258" y="122" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#241A20">Report generated</text></svg></div>
 <h3>Medical Report Generator</h3>
 <p class="stack">Python, Flask, CNN encoder, Transformer decoder. Undergraduate capstone.</p>
 <p class="what">A Flask app serving a CNN encoder-decoder model that drafts radiology reports from paired chest X-rays.</p>
