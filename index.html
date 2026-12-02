@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srushti Visweswaraiah | Software Engineer</title>
+<meta name="description" content="Srushti Visweswaraiah is a software engineer in Miami, FL, building REST APIs, React interfaces and applied AI systems.">
+<meta property="og:title" content="Srushti Visweswaraiah | Software Engineer">
+<meta property="og:description" content="Backend services, React interfaces and applied AI. M.S. Computer Science, Florida International University.">
+<meta property="og:type" content="website">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+--paper: #F2F6F5;
+--white: #FFFFFF;
+--ink: #0F2A2E;
+--ink-soft: #46605F;
+--lagoon: #0B5D5E;
+--lagoon-deep: #084647;
+--foam: #D5E8E4;
+--hibiscus: #E23D6D;
+--rule: #C9DAD6;
+--display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+--body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+--wrap: 1080px;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+margin: 0;
+background: var(--paper);
+color: var(--ink);
+font-family: var(--body);
+font-size: 17px;
+line-height: 1.6;
+-webkit-font-smoothing: antialiased;
+}
+a { color: inherit; }
+a:focus-visible, button:focus-visible {
+outline: 3px solid var(--hibiscus);
+outline-offset: 3px;
+border-radius: 4px;
+}
+.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
+.skip {
+position: absolute; left: -999px; top: 0;
+background: var(--white); color: var(--ink); padding: 10px 14px; z-index: 10;
+}
+.skip:focus { left: 12px; top: 12px; }
+/* Header and hero share the lagoon band */
+.band { background: var(--lagoon); color: var(--white); }
+.top {
+display: flex; align-items: center; justify-content: space-between;
+gap: 20px; padding-top: 22px; padding-bottom: 22px;
+}
+.name-mark {
+font-family: var(--display); font-weight: 700; font-size: 1.05rem;
+text-decoration: none; letter-spacing: -0.01em;
+}
+.top nav ul {
+list-style: none; margin: 0; padding: 0;
+display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 0.95rem;
+}
+.top nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
+.top nav a:hover { border-bottom-color: var(--hibiscus); }
+.hero { padding-top: 64px; padding-bottom: 0; }
+.hero h1 {
+font-family: var(--display);
+font-weight: 700;
+font-size: clamp(2.5rem, 7.2vw, 5.4rem);
+line-height: 0.98;
+letter-spacing: -0.035em;
+margin: 0 0 28px;
+max-width: 15ch;
+}
+.hero p.lede {
+font-size: clamp(1.05rem, 1.6vw, 1.25rem);
+line-height: 1.55;
+max-width: 56ch;
+margin: 0 0 34px;
+color: #E4F1EE;
+}
+.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
+.btn {
+display: inline-block; text-decoration: none; font-weight: 600;
+padding: 13px 22px; border-radius: 999px; font-size: 1rem;
+border: 2px solid var(--white);
+}
+.btn.solid { background: var(--white); color: var(--lagoon-deep); }
+.btn.solid:hover { background: var(--foam); border-color: var(--foam); }
+.btn.line:hover { background: var(--lagoon-deep); }
+.facts {
+display: grid; grid-template-columns: repeat(3, 1fr);
+background: var(--lagoon-deep);
+margin: 0; padding: 0;
+}
+.facts div { padding: 22px 28px 24px; border-left: 1px solid rgba(255,255,255,0.16); }
+.facts div:first-child { border-left: 0; }
+.facts dt { font-size: 0.85rem; color: #A9CFC9; margin-bottom: 4px; }
+.facts dd { margin: 0; font-weight: 500; line-height: 1.4; }
+/* Sections */
+section.block { padding: 84px 0 0; }
+.cols { display: grid; grid-template-columns: 220px 1fr; gap: 24px 56px; }
+.cols > h2 {
+font-family: var(--display); font-weight: 700;
+font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.1;
+margin: 0; position: sticky; top: 24px; align-self: start;
+}
+.cols > h2::after {
+content: ""; display: block; width: 36px; height: 4px;
+background: var(--hibiscus); margin-top: 14px; border-radius: 2px;
+}
+/* Experience timeline */
+.timeline { list-style: none; margin: 0; padding: 0; }
+.timeline li {
+display: grid; grid-template-columns: 178px 1fr; gap: 6px 24px;
+padding: 0 0 34px; margin: 0 0 34px; border-bottom: 1px solid var(--rule);
+}
+.timeline li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
+.when { white-space: nowrap; font-size: 0.92rem; color: var(--ink-soft); padding-top: 5px; font-variant-numeric: tabular-nums; }
+.timeline h3 {
+font-family: var(--display); font-weight: 600; font-size: 1.3rem;
+letter-spacing: -0.015em; margin: 0; line-height: 1.25;
+}
+.where { margin: 2px 0 12px; color: var(--ink-soft); }
+.timeline ul { margin: 0; padding-left: 1.1em; max-width: 68ch; list-style: disc; }
+.timeline ul li {
+display: list-item; padding: 0; margin: 0 0 8px; border: 0;
+}
+.timeline ul li::marker { color: var(--lagoon); }
+/* Projects */
+.projects { display: grid; gap: 18px; }
+.project {
+background: var(--white); border: 1px solid var(--rule); border-radius: 14px;
+padding: 26px 28px 24px;
+}
+.project.lead { background: var(--foam); border-color: #B9D6D0; }
+.project h3 {
+font-family: var(--display); font-weight: 600; font-size: 1.35rem;
+letter-spacing: -0.015em; margin: 0 0 4px; line-height: 1.2;
+}
+.stack { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
+.project p.what { margin: 0 0 8px; max-width: 66ch; }
+.project p.what:last-of-type { margin-bottom: 0; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; padding: 0; list-style: none; }
+.links a {
+font-weight: 600; color: var(--lagoon-deep);
+text-decoration: underline; text-decoration-color: var(--hibiscus);
+text-decoration-thickness: 2px; text-underline-offset: 4px;
+}
+.links a:hover { color: var(--hibiscus); }
+.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+/* Skills */
+.skills { margin: 0; display: grid; gap: 0; }
+.skills div {
+display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px;
+padding: 16px 0; border-bottom: 1px solid var(--rule);
+}
+.skills div:first-child { padding-top: 0; }
+.skills div:last-child { border-bottom: 0; }
+.skills dt { font-weight: 600; }
+.skills dd { margin: 0; color: var(--ink-soft); }
+/* Education */
+.schools { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
+.schools h3 {
+font-family: var(--display); font-weight: 600; font-size: 1.2rem;
+letter-spacing: -0.015em; margin: 0 0 2px;
+}
+.schools p { margin: 0; color: var(--ink-soft); max-width: 66ch; }
+.schools p.degree { color: var(--ink); }
+/* Contact */
+.contact { margin-top: 96px; background: var(--ink); color: var(--white); padding: 76px 0 40px; }
+.contact h2 {
+font-family: var(--display); font-weight: 700;
+font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.02;
+margin: 0 0 18px; max-width: 18ch;
+}
+.contact p { max-width: 54ch; color: #C7D8D5; margin: 0 0 30px; }
+.mail {
+font-family: var(--display); font-weight: 600;
+font-size: clamp(1.2rem, 3.2vw, 2rem); letter-spacing: -0.02em;
+color: var(--white); text-decoration: underline;
+text-decoration-color: var(--hibiscus); text-decoration-thickness: 3px; text-underline-offset: 7px;
+overflow-wrap: anywhere;
+}
+.mail:hover { color: #FFD3E0; }
+.elsewhere { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 40px 0 0; }
+.elsewhere a { text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 2px; }
+.elsewhere a:hover { border-bottom-color: var(--hibiscus); }
+.fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #9DB5B1; }
+@media (max-width: 860px) {
+.cols { grid-template-columns: 1fr; gap: 26px; }
+.cols > h2 { position: static; }
+.pair { grid-template-columns: 1fr; }
+.facts { grid-template-columns: 1fr; }
+.facts div { border-left: 0; border-top: 1px solid rgba(255,255,255,0.16); padding: 16px 28px; }
+.facts div:first-child { border-top: 0; }
+section.block { padding-top: 64px; }
+}
+@media (max-width: 600px) {
+body { font-size: 16px; }
+.wrap { padding: 0 20px; }
+.top { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px; }
+.hero { padding-top: 36px; }
+.timeline li { grid-template-columns: 1fr; }
+.when { padding-top: 0; }
+.skills div { grid-template-columns: 1fr; }
+.project { padding: 22px 20px 20px; }
+.facts div { padding: 14px 20px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#main">Skip to main content</a>
+<div class="band" id="top">
+<header class="wrap top">
+<a class="name-mark" href="#top">Srushti Visweswaraiah</a>
+<nav aria-label="Sections">
+<ul>
+<li><a href="#experience">Experience</a></li>
+<li><a href="#projects">Projects</a></li>
+<li><a href="#skills">Skills</a></li>
+<li><a href="#education">Education</a></li>
+<li><a href="#contact">Contact</a></li>
+</ul>
+</nav>
+</header>
+<div class="wrap hero">
+<h1>Software engineer for APIs, interfaces and applied AI.</h1>
+<p class="lede">I have 1.5 years of industry experience building REST APIs and React interfaces, and an M.S. in Computer Science from Florida International University. Recently I built a Python AI agent that automates document work with retrieval-augmented generation.</p>
+<div class="actions">
+<a class="btn solid" href="mailto:srushtiv0000@gmail.com">Email me</a>
+<a class="btn line" href="Srushti_Visweswaraiah_Resume.pdf">Download resume (PDF)</a>
+</div>
+</div>
+<div class="wrap" style="padding-left:0;padding-right:0;">
+<dl class="facts">
+<div><dt>Now</dt><dd>Backend Engineering Intern at Matchy Matchy Inc.</dd></div>
+<div><dt>Based in</dt><dd>Miami, FL</dd></div>
+<div><dt>Looking for</dt><dd>Backend, full-stack and applied AI roles in the United States</dd></div>
+</dl>
+</div>
+</div>
+<main id="main">
+<section class="block" id="experience">
+<div class="wrap cols">
+<h2>Experience</h2>
+<ol class="timeline">
+<li>
+<div class="when">Nov 2026 to present</div>
+<div>
+<h3>Backend Engineering Intern</h3>
+<p class="where">Matchy Matchy Inc., Miami, FL</p>
+<ul>
+<li>Build REST APIs, background jobs, and indexed database schemas for internal training projects, refining each implementation through weekly code reviews and written feedback from a senior engineer.</li>
+<li>Profile slow endpoints and add unit and integration tests in CI to catch API regressions.</li>
+</ul>
+</div>
+</li>
+<li>
+<div class="when">Aug 2024 to May 2026</div>
+<div>
+<h3>Graduate Teaching Assistant</h3>
+<p class="where">Florida International University, Miami, FL</p>
+<ul>
+<li>Led weekly labs and office hours for 100+ students over four semesters, helping students debug C assignments in Operating Systems and evaluate models in Artificial Intelligence.</li>
+</ul>
+</div>
+</li>
+<li>
+<div class="when">Oct 2023 to Jul 2024</div>
+<div>
+<h3>Software Developer</h3>
+<p class="where">Matchy Matchy Inc., India</p>
+<ul>
+<li>Built and tested React search and recommendation interfaces that let shoppers find visually similar products across retailers from a photo or product link, working with product stakeholders on workflow design and experiments.</li>
+<li>Reviewed matches from photo and product-link searches, flagged unrelated retailer listings, and shared recurring mismatch patterns with the model team to guide improvements in search relevance.</li>
+</ul>
+</div>
+</li>
+<li>
+<div class="when">Mar 2023 to Sep 2023</div>
+<div>
+<h3>Associate Software Developer</h3>
+<p class="where">Aptean, India</p>
+<ul>
+<li>Contributed to a 10% improvement in sprint delivery efficiency by refining requirements with product managers and shipping four production features across REST APIs and the frontend.</li>
+<li>Improved reliability and performance by tracing critical defects to root causes and validating fixes with unit tests.</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</section>
+<section class="block" id="projects">
+<div class="wrap cols">
+<h2>Projects</h2>
+<div class="projects">
+<article class="project lead">
+<h3>LLM Agent and RAG Assistant</h3>
+<p class="stack">Python, OpenAI, Azure OpenAI, Claude and Gemini APIs. Florida International University project.</p>
+<p class="what">A RAG agent for document Q&amp;A and tool calls that runs across four LLM APIs.</p>
+<p class="what">It automated three manual document workflows through scripted batch summarization, classification, and data extraction.</p>
+</article>
+<div class="pair">
+<article class="project">
+<h3>RAG Interface</h3>
+<p class="stack">Next.js, TypeScript</p>
+<p class="what">A browser-based conversational interface for exploring retrieval-augmented generation, deployed on Vercel.</p>
+<ul class="links">
+<li><a href="https://rag-nine-dusky.vercel.app/">Open the live demo</a></li>
+<li><a href="https://github.com/Sv542/RAG">View the source</a></li>
+</ul>
+</article>
+<article class="project">
+<h3>Concept Simulator</h3>
+<p class="stack">TypeScript, React, Gemini API, Vercel</p>
+<p class="what">Turns PDFs, images, and text files into interactive simulations of physics, math, and algorithms using the Gemini API.</p>
+<ul class="links">
+<li><a href="https://github.com/Sv542/concept-simulator">View the source</a></li>
+</ul>
+</article>
+<article class="project">
+<h3>Movie Review Chatbot</h3>
+<p class="stack">Python, Hugging Face Transformers, PEFT, QLoRA</p>
+<p class="what">A transformer LLM fine-tuned with 4-bit QLoRA, which cut model-weight memory by about 75% versus 16-bit weights. Responses were scored for relevance and coherence.</p>
+</article>
+<article class="project">
+<h3>Medical Report Generator</h3>
+<p class="stack">Python, Flask, CNN encoder, Transformer decoder. Undergraduate capstone.</p>
+<p class="what">A Flask app serving a CNN encoder-decoder model that drafts radiology reports from paired chest X-rays.</p>
+<ul class="links">
+<li><a href="https://github.com/Sv542/xray-medical-report-generation-ai">View the source</a></li>
+</ul>
+</article>
+</div>
+</div>
+</div>
+</section>
+<section class="block" id="skills">
+<div class="wrap cols">
+<h2>Skills</h2>
+<dl class="skills">
+<div><dt>Programming and tools</dt><dd>Python, SQL, JavaScript, TypeScript, C, C++, React, Node.js, Flask, Git, REST APIs, Vercel</dd></div>
+<div><dt>Software engineering</dt><dd>Database indexing, unit testing, integration testing, continuous integration (CI), code reviews</dd></div>
+<div><dt>Generative AI</dt><dd>Large language models (LLMs), AI agents, RAG, tool calling, LLM fine-tuning, model evaluation</dd></div>
+<div><dt>AI tools</dt><dd>OpenAI API, Azure OpenAI, Anthropic Claude API, Google Gemini API, Hugging Face Transformers</dd></div>
+<div><dt>Prototyping and evaluation</dt><dd>Proofs of concept, workflow automation, experimentation</dd></div>
+</dl>
+</div>
+</section>
+<section class="block" id="education">
+<div class="wrap cols">
+<h2>Education</h2>
+<ul class="schools">
+<li>
+<h3>Florida International University, Miami, FL</h3>
+<p class="degree">Master of Science in Computer Science, May 2026. GPA 3.77 out of 4.00.</p>
+<p>Coursework: Artificial Intelligence, Advanced AI/ML, Neural Networks, Data Mining</p>
+</li>
+<li>
+<h3>Siddaganga Institute of Technology, India</h3>
+<p class="degree">Bachelor of Engineering in Computer Science and Engineering, Aug 2023. GPA 7.8 out of 10.0.</p>
+</li>
+</ul>
+</div>
+</section>
+</main>
+<footer class="contact" id="contact">
+<div class="wrap">
+<h2>Hiring for a software engineering role?</h2>
+<p>I'm in Miami and open to backend, full-stack and applied AI roles across the United States. Email is the fastest way to reach me.</p>
+<a class="mail" href="mailto:srushtiv0000@gmail.com">srushtiv0000@gmail.com</a>
+<ul class="elsewhere">
+<li><a href="https://www.linkedin.com/in/srushti-visweswaraiah">LinkedIn</a></li>
+<li><a href="https://github.com/Sv542">GitHub</a></li>
+<li><a href="Srushti_Visweswaraiah_Resume.pdf">Resume (PDF)</a></li>
+<li><a href="tel:+17866783505">(786) 678-3505</a></li>
+</ul>
+<p class="fine">Srushti Visweswaraiah, Miami, FL</p>
+</div>
+</footer>
+</body>
+</html>
