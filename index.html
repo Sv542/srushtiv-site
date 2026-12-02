@@ -13,310 +13,222 @@
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,700&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 :root {
---paper: #FFFFFF;
---white: #FFFFFF;
---ink: #241A20;
---ink-soft: #65555D;
---lagoon: #FBE7EE;
---lagoon-deep: #A8436B;
---foam: #FBF1F4;
---hibiscus: #7E9F47;
---rule: #EADFE3;
+--paper: #FBFBF9; --white: #FFFFFF; --ink: #1F1A1D; --soft: #6A6166;
+--matcha: #6E8F3B; --matcha-deep: #4F6B25; --matcha-tint: #EAF1DC;
+--blush: #F8D7E1; --blush-tint: #FCEEF2; --rose: #A8436B; --rule: #E6E1E3;
 --display: "Bricolage Grotesque", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
 --body: "IBM Plex Sans", "Segoe UI", "Helvetica Neue", Arial, sans-serif;
---wrap: 1080px;
 }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
-body {
-margin: 0;
-background: var(--paper);
-color: var(--ink);
-font-family: var(--body);
-font-size: 17px;
-line-height: 1.6;
--webkit-font-smoothing: antialiased;
-}
+body { margin: 0; background: var(--paper); color: var(--ink); font-family: var(--body); font-size: 17px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
-a:focus-visible, button:focus-visible {
-outline: 3px solid var(--hibiscus);
-outline-offset: 3px;
-border-radius: 4px;
-}
-.wrap { max-width: var(--wrap); margin: 0 auto; padding: 0 28px; }
-.skip {
-position: absolute; left: -999px; top: 0;
-background: var(--white); color: var(--ink); padding: 10px 14px; z-index: 10;
-}
+a:focus-visible, button:focus-visible { outline: 3px solid var(--rose); outline-offset: 3px; border-radius: 6px; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 28px; }
+.skip { position: absolute; left: -999px; top: 0; background: var(--white); padding: 10px 14px; z-index: 30; }
 .skip:focus { left: 12px; top: 12px; }
-/* Header and hero share the lagoon band */
-.band { background: #FAF6F7; color: var(--ink); }
-.top {
-display: flex; align-items: center; justify-content: space-between;
-gap: 20px; padding-top: 22px; padding-bottom: 22px;
-}
-.name-mark {
-font-family: var(--display); font-weight: 700; font-size: 1.05rem;
-text-decoration: none; letter-spacing: -0.01em;
-}
-.top nav ul {
-list-style: none; margin: 0; padding: 0;
-display: flex; flex-wrap: wrap; gap: 6px 26px; font-size: 0.95rem;
-}
+h1, h2, h3 { font-family: var(--display); letter-spacing: -0.02em; margin: 0; }
+.ulink { color: var(--matcha-deep); font-weight: 600; text-decoration: underline; text-decoration-color: var(--blush); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+.ulink:hover { text-decoration-color: var(--matcha); }
+/* Top bar */
+.top { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-top: 22px; padding-bottom: 22px; }
+.name-mark { font-family: var(--display); font-weight: 700; font-size: 1.05rem; text-decoration: none; }
+.top ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 24px; font-size: 0.95rem; }
 .top nav a { text-decoration: none; padding: 4px 0; border-bottom: 2px solid transparent; }
-.top nav a:hover { border-bottom-color: var(--hibiscus); }
-.hero { padding-top: 56px; padding-bottom: 0; }
-.hero h1 {
-font-family: var(--display);
-font-weight: 700;
-font-size: clamp(2.3rem, 4.4vw, 3.5rem);
-line-height: 1.04;
-letter-spacing: -0.03em;
-margin: 0 0 28px;
-}
-.hero p.lede {
-font-size: clamp(1.05rem, 1.6vw, 1.25rem);
-line-height: 1.55;
-max-width: 56ch;
-margin: 0 0 34px;
-color: #4A3A42;
-}
-.actions { display: flex; flex-wrap: wrap; gap: 14px; margin-bottom: 64px; }
-.btn {
-display: inline-block; text-decoration: none; font-weight: 600;
-padding: 13px 22px; border-radius: 999px; font-size: 1rem;
-border: 2px solid var(--ink);
-}
-.btn.solid { background: var(--ink); color: var(--white); }
-.btn.solid:hover { background: var(--lagoon-deep); border-color: var(--lagoon-deep); }
-.btn.line:hover { background: var(--white); }
-.facts {
-display: grid; grid-template-columns: 1.15fr 0.7fr 1.3fr 1fr;
-background: #F2E9EC;
-margin: 0; padding: 0;
-}
-.facts div { padding: 22px 28px 24px; border-left: 1px solid rgba(58,15,35,0.14); }
-.facts div:first-child { border-left: 0; }
-.facts dt { font-size: 0.85rem; color: #6E5762; margin-bottom: 4px; }
-.facts dd { margin: 0; font-weight: 500; line-height: 1.4; }
-/* Hero layout and the skill matcher */
-.hero { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(300px, 0.75fr); gap: 48px; align-items: start; }
-.nav-resume { border: 1.5px solid rgba(58,15,35,0.6) !important; border-radius: 999px; padding: 5px 14px !important; }
-.nav-resume:hover { background: var(--ink); color: var(--white); }
-.matcher {
-position: relative; background: var(--paper); color: var(--ink);
-border-radius: 18px; padding: 26px 24px 22px; margin-bottom: 56px;
-box-shadow: 10px 10px 0 #F4C6D6; border: 1px solid var(--rule);
-}
-.matcher h2 { font-family: var(--display); font-weight: 700; font-size: 1.45rem; letter-spacing: -0.02em; line-height: 1.1; margin: 0 0 6px; padding-right: 64px; }
-.matcher-help { margin: 0 0 16px; color: var(--ink-soft); font-size: 0.95rem; }
-.tiles { position: absolute; top: 22px; right: 22px; display: grid; grid-template-columns: repeat(3, 12px); gap: 4px; }
-.tiles i { width: 12px; height: 12px; border-radius: 3px; background: var(--foam); transition: background 0.25s; }
-.tiles i.on { background: var(--hibiscus); }
-.chips { display: flex; flex-wrap: wrap; gap: 8px; }
-.chip {
-font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer;
-background: var(--white); color: var(--ink); border: 1.5px solid var(--rule);
-border-radius: 999px; padding: 7px 14px; transition: background 0.15s, border-color 0.15s, color 0.15s;
-}
-.chip:hover { border-color: var(--lagoon-deep); }
-.chip[aria-pressed="true"] { background: var(--lagoon-deep); border-color: var(--lagoon-deep); color: var(--white); }
-.results { margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--rule); min-height: 132px; }
-.results-empty { margin: 0; color: var(--ink-soft); font-size: 0.95rem; }
-.results-count { margin: 0 0 8px; font-family: var(--display); font-weight: 600; font-size: 1.05rem; }
-.results-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
-.results-list a { display: flex; justify-content: space-between; gap: 12px; text-decoration: none; font-size: 0.95rem; padding: 6px 10px; border-radius: 8px; background: var(--white); border: 1px solid var(--rule); }
-.results-list a:hover { border-color: var(--hibiscus); }
-.results-list span { color: var(--ink-soft); font-size: 0.85rem; white-space: nowrap; }
-.clear { font: inherit; font-size: 0.9rem; margin-top: 12px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--lagoon-deep); text-decoration: underline; text-decoration-color: var(--hibiscus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-/* Matched and unmatched items further down the page */
-.item { transition: opacity 0.25s, box-shadow 0.25s; scroll-margin-top: 24px; }
-body.matching .item:not(.hit) { opacity: 0.38; }
-body.matching .project.hit { box-shadow: 0 0 0 3px var(--hibiscus); border-color: transparent; }
-body.matching .timeline > .hit h3::after {
-content: "Match"; font-family: var(--body); font-size: 0.75rem; font-weight: 600; letter-spacing: 0;
-background: var(--hibiscus); color: var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px;
-}
+.top nav a:hover { border-bottom-color: var(--matcha); }
+.top nav a.nav-resume { background: var(--ink); color: var(--white); border-radius: 999px; padding: 7px 16px; border: 0; }
+.top nav a.nav-resume:hover { background: var(--matcha-deep); }
+/* Hero */
+.hero { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(300px, 0.8fr); gap: 56px; align-items: center; padding-top: 44px; padding-bottom: 72px; }
+.kicker { margin: 0 0 18px; font-weight: 500; color: var(--matcha-deep); display: flex; align-items: center; gap: 10px; }
+.kicker::before { content: ""; width: 34px; height: 3px; border-radius: 2px; background: var(--matcha); }
+.hero h1 { font-weight: 700; font-size: clamp(2.6rem, 6vw, 4.6rem); line-height: 1; letter-spacing: -0.035em; margin-bottom: 26px; }
 .hero h1 span { display: block; animation: rise 0.6s cubic-bezier(.2,.7,.2,1) both; }
 .hero h1 span:nth-child(2) { animation-delay: 0.08s; }
 .hero h1 span:nth-child(3) { animation-delay: 0.16s; }
+.hero h1 em { font-style: normal; background: linear-gradient(transparent 62%, var(--blush) 62%); }
 @keyframes rise { from { opacity: 0; transform: translateY(0.35em); } to { opacity: 1; transform: none; } }
-/* Match the pairs */
-.game-intro { margin: 0 0 18px; max-width: 60ch; color: var(--ink-soft); }
-.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; max-width: 540px; }
-.card {
-font: inherit; font-family: var(--display); font-weight: 600; font-size: 0.98rem; cursor: pointer;
-aspect-ratio: 3 / 2; border-radius: 12px; border: 0; padding: 4px;
-background: #F4AEC8; color: transparent; transition: background 0.2s, color 0.2s, transform 0.2s;
-background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.6) 0 5px, transparent 6px);
-}
-.card:hover { background-color: #EE96B6; }
-.card.up { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px #F4AEC8; cursor: default; }
-.card.done { background: var(--foam); color: var(--lagoon-deep); box-shadow: inset 0 0 0 2px var(--hibiscus); transform: scale(0.96); }
-.game-status { margin: 16px 0 0; min-height: 1.6em; font-weight: 500; }
-.game-status a { color: var(--lagoon-deep); text-decoration-color: var(--hibiscus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.again { font: inherit; font-size: 0.92rem; margin-top: 8px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--lagoon-deep); text-decoration: underline; text-decoration-color: var(--hibiscus); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.bit { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 20; animation: fall 1.4s ease-in forwards; }
-@keyframes fall { to { transform: translate(var(--dx), 70vh) rotate(540deg); opacity: 0; } }
+.lede { font-size: clamp(1.05rem, 1.5vw, 1.2rem); line-height: 1.55; max-width: 54ch; margin: 0 0 30px; color: #3F373B; }
+.actions { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn { display: inline-block; text-decoration: none; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 2px solid var(--ink); }
+.btn.solid { background: var(--ink); color: var(--white); }
+.btn.solid:hover { background: var(--matcha-deep); border-color: var(--matcha-deep); }
+.btn.line:hover { background: var(--white); }
+/* Race bib */
+.bib { position: relative; background: var(--white); border: 2px solid var(--ink); border-radius: 14px; padding: 0 0 6px; transform: rotate(2deg); box-shadow: 12px 12px 0 var(--blush); animation: pin 0.7s 0.25s cubic-bezier(.2,.7,.2,1) both; }
+@keyframes pin { from { opacity: 0; transform: rotate(7deg) translateY(-14px); } to { opacity: 1; transform: rotate(2deg); } }
+.bib::before, .bib::after, .bib .pins::before, .bib .pins::after { content: ""; position: absolute; width: 11px; height: 11px; border-radius: 50%; background: var(--paper); border: 2px solid var(--ink); }
+.bib::before { top: 10px; left: 10px; } .bib::after { top: 10px; right: 10px; }
+.bib .pins::before { bottom: 10px; left: 10px; } .bib .pins::after { bottom: 10px; right: 10px; }
+.bib-top { margin: 0; padding: 12px 34px 10px; text-align: center; background: var(--matcha); color: var(--white); font-weight: 600; font-size: 0.92rem; border-radius: 11px 11px 0 0; }
+.bib-name { margin: 0; text-align: center; font-family: var(--display); font-weight: 700; font-size: clamp(2.6rem, 5vw, 3.6rem); letter-spacing: -0.03em; line-height: 1; padding: 22px 16px 18px; border-bottom: 2px dashed var(--rule); }
+.bib dl { margin: 0; padding: 6px 30px 22px; }
+.bib dl div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; padding: 10px 0; border-bottom: 1px solid var(--rule); }
+.bib dl div:last-child { border-bottom: 0; }
+.bib dt { color: var(--soft); font-size: 0.88rem; padding-top: 2px; }
+.bib dd { margin: 0; font-weight: 500; line-height: 1.4; }
+/* Skill filter strip */
+.filter { background: var(--white); border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); }
+.filter-in { display: grid; grid-template-columns: 220px 1fr; gap: 14px 40px; padding-top: 26px; padding-bottom: 26px; align-items: start; }
+.filter h2 { font-size: 1.25rem; line-height: 1.15; }
+.filter-help { margin: 6px 0 0; color: var(--soft); font-size: 0.92rem; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { font: inherit; font-size: 0.92rem; font-weight: 500; cursor: pointer; background: var(--paper); color: var(--ink); border: 1.5px solid var(--rule); border-radius: 999px; padding: 7px 14px; transition: background 0.15s, border-color 0.15s, color 0.15s; }
+.chip:hover { border-color: var(--matcha); }
+.chip[aria-pressed="true"] { background: var(--matcha-deep); border-color: var(--matcha-deep); color: var(--white); }
+.results { margin-top: 14px; min-height: 1.6em; display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; font-size: 0.95rem; }
+.results-empty { margin: 0; color: var(--soft); }
+.results-count { margin: 0; font-weight: 600; }
+.results-list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+.results-list a { display: inline-block; text-decoration: none; padding: 4px 11px; border-radius: 8px; background: var(--blush-tint); border: 1px solid var(--blush); }
+.results-list a:hover { border-color: var(--rose); }
+.results-list span { color: var(--soft); font-size: 0.82rem; margin-left: 6px; }
+.clear { font: inherit; font-size: 0.9rem; background: none; border: 0; padding: 0; cursor: pointer; color: var(--matcha-deep); text-decoration: underline; text-underline-offset: 3px; }
+.item { transition: opacity 0.25s, box-shadow 0.25s; scroll-margin-top: 24px; }
+body.matching .item:not(.hit) { opacity: 0.35; }
+body.matching .item.hit h3::after { content: "Match"; font-family: var(--body); font-size: 0.74rem; font-weight: 600; letter-spacing: 0; background: var(--blush); color: var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px; }
 /* Sections */
-section.block { padding: 84px 0 0; }
-.cols { display: grid; grid-template-columns: 220px 1fr; gap: 24px 56px; }
-.cols > h2 {
-font-family: var(--display); font-weight: 700;
-font-size: 1.7rem; letter-spacing: -0.02em; line-height: 1.1;
-margin: 0; position: sticky; top: 24px; align-self: start;
-}
-.cols > h2::after {
-content: ""; display: block; width: 36px; height: 4px;
-background: var(--hibiscus); margin-top: 14px; border-radius: 2px;
-}
-/* Experience timeline */
-.timeline { list-style: none; margin: 0; padding: 0; }
-.timeline li {
-display: grid; grid-template-columns: 178px 1fr; gap: 6px 24px;
-padding: 0 0 34px; margin: 0 0 34px; border-bottom: 1px solid var(--rule);
-}
-.timeline li:last-child { border-bottom: 0; margin-bottom: 0; padding-bottom: 0; }
-.when { white-space: nowrap; font-size: 0.92rem; color: var(--ink-soft); padding-top: 5px; font-variant-numeric: tabular-nums; }
-.timeline h3 {
-font-family: var(--display); font-weight: 600; font-size: 1.3rem;
-letter-spacing: -0.015em; margin: 0; line-height: 1.25;
-}
-.where { margin: 2px 0 12px; color: var(--ink-soft); }
-.timeline ul { margin: 0; padding-left: 1.1em; max-width: 68ch; list-style: disc; }
-.timeline ul li {
-display: list-item; padding: 0; margin: 0 0 8px; border: 0;
-}
-.timeline ul li::marker { color: var(--lagoon-deep); }
-/* Projects */
-.projects { display: grid; gap: 18px; }
-.project {
-background: var(--white); border: 1px solid var(--rule); border-radius: 14px;
-padding: 26px 28px 24px;
-}
-.project.lead { background: var(--foam); border-color: #EAD3DB; }
-.project h3 {
-font-family: var(--display); font-weight: 600; font-size: 1.35rem;
-letter-spacing: -0.015em; margin: 0 0 4px; line-height: 1.2;
-}
-.stack { margin: 0 0 12px; color: var(--ink-soft); font-size: 0.95rem; }
-.project p.what { margin: 0 0 8px; max-width: 66ch; }
-.project p.what:last-of-type { margin-bottom: 0; }
-.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 16px 0 0; padding: 0; list-style: none; }
-.links a {
-font-weight: 600; color: var(--lagoon-deep);
-text-decoration: underline; text-decoration-color: var(--hibiscus);
-text-decoration-thickness: 2px; text-underline-offset: 4px;
-}
-.links a:hover { color: var(--hibiscus); }
-.pair { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
-/* Project pictures */
-.pic { background: var(--lagoon); border-radius: 12px; margin: -6px -8px 20px; padding: 10px; }
-.pic svg { display: block; width: 100%; height: auto; max-height: 190px; }
+.block { padding-top: 88px; }
+.block > .wrap > h2, .two h2 { font-weight: 700; font-size: clamp(1.9rem, 3.4vw, 2.6rem); line-height: 1.05; margin-bottom: 8px; }
+.sub { margin: 0 0 36px; color: var(--soft); max-width: 60ch; }
+/* Experience as a route */
+.route { list-style: none; margin: 0; padding: 0 0 0 44px; position: relative; }
+.route::before { content: ""; position: absolute; left: 13px; top: 8px; bottom: 34px; border-left: 3px dashed var(--matcha); transform-origin: top; }
+.route > li { position: relative; padding: 0 0 40px; }
+.route > li::before { content: ""; position: absolute; left: -42px; top: 4px; width: 22px; height: 22px; border-radius: 50%; background: var(--paper); border: 3px solid var(--matcha); }
+.route > li.now::before { background: var(--blush); border-color: var(--ink); box-shadow: 0 0 0 5px var(--blush-tint); }
+.when { display: inline-block; font-size: 0.86rem; font-weight: 500; color: var(--matcha-deep); background: var(--matcha-tint); border-radius: 999px; padding: 2px 11px; margin-bottom: 8px; font-variant-numeric: tabular-nums; }
+.route h3 { font-weight: 600; font-size: 1.4rem; line-height: 1.2; }
+.where { margin: 2px 0 10px; color: var(--soft); }
+.route ul { margin: 0; padding-left: 1.1em; max-width: 72ch; list-style: disc; }
+.route ul li { margin-bottom: 7px; }
+.route ul li::marker { color: var(--matcha); }
+.route > li.start { padding-bottom: 0; color: var(--soft); font-size: 0.95rem; }
+.route > li.start::before { background: var(--matcha); }
+/* Projects as rows */
+.projects { border-top: 2px solid var(--ink); }
+.project { display: grid; grid-template-columns: 300px 1fr; gap: 12px 40px; align-items: center; padding: 30px 0; border-bottom: 1px solid var(--rule); }
+.project:nth-child(even) { grid-template-columns: 1fr 300px; }
+.project:nth-child(even) .pic { order: 2; }
+.pic { background: var(--blush-tint); border-radius: 16px; padding: 14px; }
+.project:nth-child(even) .pic { background: var(--matcha-tint); }
+.pic svg { display: block; width: 100%; height: auto; }
 .pic .scan { animation: scan 3.4s ease-in-out infinite; }
 @keyframes scan { 50% { transform: translateY(74px); } }
-.project.lead { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: 8px 28px; align-items: center; }
-.project.lead .pic { background: var(--white); margin: 0; grid-column: 2; grid-row: 1 / span 4; }
-.project.lead > :not(.pic) { grid-column: 1; }
-/* Skills */
-.skills { margin: 0; display: grid; gap: 0; }
-.skills div {
-display: grid; grid-template-columns: 200px 1fr; gap: 4px 24px;
-padding: 16px 0; border-bottom: 1px solid var(--rule);
-}
-.skills div:first-child { padding-top: 0; }
-.skills div:last-child { border-bottom: 0; }
-.skills dt { font-weight: 600; }
-.skills dd { margin: 0; color: var(--ink-soft); }
-/* Education */
-.schools { list-style: none; margin: 0; padding: 0; display: grid; gap: 26px; }
-.schools h3 {
-font-family: var(--display); font-weight: 600; font-size: 1.2rem;
-letter-spacing: -0.015em; margin: 0 0 2px;
-}
-.schools p { margin: 0; color: var(--ink-soft); max-width: 66ch; }
+.project h3 { font-weight: 600; font-size: 1.45rem; line-height: 1.2; margin-bottom: 4px; }
+.stack { margin: 0 0 10px; color: var(--soft); font-size: 0.95rem; }
+.what { margin: 0 0 8px; max-width: 62ch; }
+.links { display: flex; flex-wrap: wrap; gap: 8px 22px; margin: 12px 0 0; padding: 0; list-style: none; }
+/* Skills and education */
+.two { display: grid; grid-template-columns: 1.25fr 0.75fr; gap: 56px; }
+.skills { margin: 22px 0 0; }
+.skills div { padding: 14px 0; border-bottom: 1px solid var(--rule); }
+.skills div:first-child { border-top: 2px solid var(--ink); }
+.skills dt { font-weight: 600; margin-bottom: 2px; }
+.skills dd { margin: 0; color: var(--soft); }
+.schools { list-style: none; margin: 22px 0 0; padding: 0; border-top: 2px solid var(--ink); }
+.schools li { padding: 16px 0; border-bottom: 1px solid var(--rule); }
+.schools h3 { font-weight: 600; font-size: 1.12rem; margin-bottom: 2px; }
+.schools p { margin: 0; color: var(--soft); }
 .schools p.degree { color: var(--ink); }
-/* Contact */
-.contact { margin-top: 96px; background: var(--ink); color: var(--white); padding: 76px 0 40px; }
-.contact h2 {
-font-family: var(--display); font-weight: 700;
-font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.02;
-margin: 0 0 18px; max-width: 18ch;
-}
-.contact p { max-width: 54ch; color: #D9CDD2; margin: 0 0 30px; }
-.mail {
-font-family: var(--display); font-weight: 600;
-font-size: clamp(1.2rem, 3.2vw, 2rem); letter-spacing: -0.02em;
-color: var(--white); text-decoration: underline;
-text-decoration-color: var(--hibiscus); text-decoration-thickness: 3px; text-underline-offset: 7px;
-overflow-wrap: anywhere;
-}
-.mail:hover { color: #DDEBC4; }
-.elsewhere { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 40px 0 0; }
+/* Matcha break */
+.break { background: var(--matcha-tint); border-radius: 24px; padding: 40px; display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 40px; align-items: center; }
+.break h2 { font-weight: 700; font-size: clamp(1.7rem, 3vw, 2.3rem); line-height: 1.05; margin-bottom: 10px; display: flex; align-items: center; gap: 14px; }
+.break h2 svg { width: 46px; height: 46px; flex: none; }
+.game-intro { margin: 0; color: #3F4A2C; max-width: 40ch; }
+.board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+.card { font: inherit; font-family: var(--display); font-weight: 600; font-size: 0.95rem; cursor: pointer; aspect-ratio: 3 / 2; border-radius: 12px; border: 0; padding: 4px; background: var(--matcha); color: transparent; transition: background 0.2s, color 0.2s, transform 0.2s; background-image: radial-gradient(circle at 50% 50%, rgba(255,255,255,0.55) 0 5px, transparent 6px); }
+.card:hover { background-color: var(--matcha-deep); }
+.card.up { background: var(--white); color: var(--ink); box-shadow: inset 0 0 0 2px var(--matcha); cursor: default; }
+.card.done { background: var(--blush); color: var(--ink); box-shadow: inset 0 0 0 2px var(--rose); transform: scale(0.96); }
+.game-status { margin: 14px 0 0; min-height: 1.6em; font-weight: 500; }
+.again { font: inherit; font-size: 0.92rem; margin-top: 6px; background: none; border: 0; padding: 0; cursor: pointer; color: var(--matcha-deep); text-decoration: underline; text-underline-offset: 3px; }
+.bit { position: fixed; width: 10px; height: 10px; border-radius: 2px; pointer-events: none; z-index: 20; animation: fall 1.4s ease-in forwards; }
+@keyframes fall { to { transform: translate(var(--dx), 70vh) rotate(540deg); opacity: 0; } }
+/* Finish line */
+.contact { margin-top: 96px; background: var(--ink); color: var(--white); padding: 0 0 40px; }
+.finish { height: 22px; background: repeating-conic-gradient(var(--white) 0 25%, var(--ink) 0 50%) 0 0 / 22px 22px; }
+.contact .wrap { padding-top: 64px; }
+.finish-tag { display: inline-block; margin: 0 0 16px; font-size: 0.88rem; font-weight: 500; color: var(--ink); background: var(--blush); border-radius: 999px; padding: 3px 12px; }
+.contact h2 { font-weight: 700; font-size: clamp(2rem, 5vw, 3.4rem); letter-spacing: -0.03em; line-height: 1.02; margin-bottom: 18px; max-width: 18ch; }
+.contact p.say { max-width: 54ch; color: #D8D0D4; margin: 0 0 28px; }
+.mail { font-family: var(--display); font-weight: 600; font-size: clamp(1.2rem, 3.2vw, 2rem); letter-spacing: -0.02em; color: var(--white); text-decoration: underline; text-decoration-color: var(--matcha); text-decoration-thickness: 3px; text-underline-offset: 7px; overflow-wrap: anywhere; }
+.mail:hover { color: var(--blush); }
+.elsewhere { list-style: none; display: flex; flex-wrap: wrap; gap: 10px 28px; padding: 0; margin: 38px 0 0; }
 .elsewhere a { text-decoration: none; border-bottom: 2px solid rgba(255,255,255,0.3); padding-bottom: 2px; }
-.elsewhere a:hover { border-bottom-color: var(--hibiscus); }
-.fine { margin-top: 56px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #A8979E; }
-@media (max-width: 960px) {
-.hero { grid-template-columns: 1fr; gap: 0; }
-.actions { margin-bottom: 36px; }
-.matcher { margin-right: 10px; }
-}
-@media (max-width: 860px) {
-.cols { grid-template-columns: 1fr; gap: 26px; }
-.cols > h2 { position: static; }
-.pair { grid-template-columns: 1fr; }
-.facts { grid-template-columns: 1fr; }
-.facts div { border-left: 0; border-top: 1px solid rgba(58,15,35,0.14); padding: 16px 28px; }
-.facts div:first-child { border-top: 0; }
-section.block { padding-top: 64px; }
+.elsewhere a:hover { border-bottom-color: var(--blush); }
+.fine { margin: 52px 0 0; padding-top: 18px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 0.88rem; color: #A99EA3; }
+@media (max-width: 900px) {
+.hero { grid-template-columns: 1fr; gap: 44px; padding-top: 28px; padding-bottom: 56px; }
+.bib { max-width: 420px; margin-right: 14px; }
+.filter-in { grid-template-columns: 1fr; }
+.two { grid-template-columns: 1fr; gap: 64px; }
+.break { grid-template-columns: 1fr; padding: 28px 22px; }
+.project, .project:nth-child(even) { grid-template-columns: 1fr; gap: 16px; }
+.project:nth-child(even) .pic { order: 0; }
+.pic { max-width: 380px; }
+.block { padding-top: 68px; }
 }
 @media (max-width: 600px) {
 body { font-size: 16px; }
-.wrap { padding: 0 20px; }
-.top { flex-direction: column; align-items: flex-start; gap: 10px; padding-top: 20px; }
-.hero { padding-top: 36px; }
-.timeline li { grid-template-columns: 1fr; }
-.when { padding-top: 0; }
-.skills div { grid-template-columns: 1fr; }
-.project { padding: 22px 20px 20px; }
-.project.lead { grid-template-columns: 1fr; }
-.project.lead .pic { grid-column: 1; grid-row: auto; margin-bottom: 14px; }
-.board { gap: 8px; }
-.card { font-size: 0.82rem; }
-.facts div { padding: 14px 20px; }
+.wrap { padding-left: 20px; padding-right: 20px; }
+.top { flex-direction: column; align-items: flex-start; gap: 10px; }
+.bib dl { padding: 4px 22px 20px; }
+.bib dl div { grid-template-columns: 84px 1fr; }
+.card { font-size: 0.8rem; }
+.board { gap: 7px; }
 }
-@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .hero h1 span { animation: none; } .item, .tiles i, .chip, .card { transition: none; } .bit { display: none; } .pic .scan { animation: none; } }
+@media (prefers-reduced-motion: reduce) {
+html { scroll-behavior: auto; }
+.hero h1 span, .bib, .pic .scan { animation: none; }
+.item, .chip, .card { transition: none; }
+.bit { display: none; }
+}
 </style>
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
-<div class="band" id="top">
-<header class="wrap top">
+<header class="wrap top" id="top">
 <a class="name-mark" href="#top">Srushti Visweswaraiah</a>
 <nav aria-label="Sections">
 <ul>
 <li><a href="#experience">Experience</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#skills">Skills</a></li>
-<li><a href="#education">Education</a></li>
 <li><a href="#contact">Contact</a></li>
 <li><a class="nav-resume" href="Srushti_Visweswaraiah_Resume.pdf">Resume</a></li>
 </ul>
 </nav>
 </header>
 <div class="wrap hero">
-<div class="hero-main">
-<h1><span>Software engineer</span> <span>for APIs, interfaces</span> <span>and applied AI.</span></h1>
+<div>
+<p class="kicker">Software engineer in Miami, FL</p>
+<h1><span>I build APIs,</span> <span>interfaces and</span> <span><em>applied AI.</em></span></h1>
 <p class="lede">I have 1.5 years of industry experience building REST APIs and React interfaces, and an M.S. in Computer Science from Florida International University. Recently I built a Python AI agent that automates document work with retrieval-augmented generation.</p>
 <div class="actions">
 <a class="btn solid" href="mailto:srushtiv0000@gmail.com">Email me</a>
 <a class="btn line" href="Srushti_Visweswaraiah_Resume.pdf">Download resume (PDF)</a>
 </div>
 </div>
-<aside class="matcher" aria-labelledby="matcher-title">
-<div class="tiles" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<h2 id="matcher-title">What are you hiring for?</h2>
-<p class="matcher-help">Select a skill to see where I've used it.</p>
+<aside class="bib" aria-label="At a glance">
+<span class="pins" aria-hidden="true"></span>
+<p class="bib-top">Software engineer, at a glance</p>
+<p class="bib-name">Srushti</p>
+<dl>
+<div><dt>Now</dt><dd>Backend Engineering Intern at Matchy Matchy Inc.</dd></div>
+<div><dt>Based in</dt><dd>Miami, FL</dd></div>
+<div><dt>Looking for</dt><dd>Backend, full-stack and applied AI roles in the United States</dd></div>
+<div><dt>Runs on</dt><dd>Matcha and a good run</dd></div>
+</dl>
+</aside>
+</div>
+<section class="filter" aria-labelledby="filter-title">
+<div class="wrap filter-in">
+<div>
+<h2 id="filter-title">What are you hiring for?</h2>
+<p class="filter-help">Select a skill to see where I've used it.</p>
+</div>
+<div>
 <div class="chips" role="group" aria-label="Skills to match">
 <button type="button" class="chip" data-skill="rest" aria-pressed="false">REST APIs</button>
 <button type="button" class="chip" data-skill="react" aria-pressed="false">React</button>
@@ -329,125 +241,121 @@ body { font-size: 16px; }
 <button type="button" class="chip" data-skill="deeplearning" aria-pressed="false">Deep learning</button>
 </div>
 <div class="results" aria-live="polite">
-<p class="results-empty">Matching roles and projects will be listed here.</p>
+<p class="results-empty">Matching roles and projects are highlighted below.</p>
 <p class="results-count" hidden></p>
 <ul class="results-list"></ul>
 <button type="button" class="clear" hidden>Clear selection</button>
 </div>
-</aside>
-</div>
-<div class="wrap" style="padding-left:0;padding-right:0;">
-<dl class="facts">
-<div><dt>Now</dt><dd>Backend Engineering Intern at Matchy Matchy Inc.</dd></div>
-<div><dt>Based in</dt><dd>Miami, FL</dd></div>
-<div><dt>Looking for</dt><dd>Backend, full-stack and applied AI roles in the United States</dd></div>
-<div><dt>Runs on</dt><dd>Matcha and a good run</dd></div>
-</dl>
 </div>
 </div>
+</section>
 <main id="main">
 <section class="block" id="experience">
-<div class="wrap cols">
+<div class="wrap">
 <h2>Experience</h2>
-<ol class="timeline">
-<li class="item" id="x-intern" data-label="Backend Engineering Intern, Matchy Matchy" data-kind="Experience" data-skills="rest testing databases">
-<div class="when">Nov 2026 to present</div>
-<div>
+<p class="sub">The route so far, most recent first.</p>
+<ol class="route">
+<li class="item now" id="x-intern" data-label="Backend Engineering Intern, Matchy Matchy" data-kind="Experience" data-skills="rest testing databases">
+<span class="when">Nov 2026 to present</span>
 <h3>Backend Engineering Intern</h3>
 <p class="where">Matchy Matchy Inc., Miami, FL</p>
 <ul>
 <li>Build REST APIs, background jobs, and indexed database schemas for internal training projects, refining each implementation through weekly code reviews and written feedback from a senior engineer.</li>
 <li>Profile slow endpoints and add unit and integration tests in CI to catch API regressions.</li>
 </ul>
-</div>
 </li>
 <li class="item" id="x-ta" data-label="Graduate Teaching Assistant, FIU" data-kind="Experience" data-skills="">
-<div class="when">Aug 2024 to May 2026</div>
-<div>
+<span class="when">Aug 2024 to May 2026</span>
 <h3>Graduate Teaching Assistant</h3>
 <p class="where">Florida International University, Miami, FL</p>
 <ul>
 <li>Led weekly labs and office hours for 100+ students over four semesters, helping students debug C assignments in Operating Systems and evaluate models in Artificial Intelligence.</li>
 </ul>
-</div>
 </li>
 <li class="item" id="x-softdev" data-label="Software Developer, Matchy Matchy" data-kind="Experience" data-skills="react">
-<div class="when">Oct 2023 to Jul 2024</div>
-<div>
+<span class="when">Oct 2023 to Jul 2024</span>
 <h3>Software Developer</h3>
 <p class="where">Matchy Matchy Inc., India</p>
 <ul>
 <li>Built and tested React search and recommendation interfaces that let shoppers find visually similar products across retailers from a photo or product link, working with product stakeholders on workflow design and experiments.</li>
 <li>Reviewed matches from photo and product-link searches, flagged unrelated retailer listings, and shared recurring mismatch patterns with the model team to guide improvements in search relevance.</li>
 </ul>
-</div>
 </li>
 <li class="item" id="x-aptean" data-label="Associate Software Developer, Aptean" data-kind="Experience" data-skills="rest testing">
-<div class="when">Mar 2023 to Sep 2023</div>
-<div>
+<span class="when">Mar 2023 to Sep 2023</span>
 <h3>Associate Software Developer</h3>
 <p class="where">Aptean, India</p>
 <ul>
 <li>Shipped four production features in AL for Aptean Food &amp; Beverage ERP (Microsoft Dynamics 365 Business Central) across REST APIs and the user interface, contributing to a 10% improvement in sprint delivery efficiency.</li>
 <li>Improved reliability and performance by tracing critical defects to root causes and validating fixes with unit tests.</li>
 </ul>
-</div>
 </li>
+<li class="start">Started here, March 2023.</li>
 </ol>
 </div>
 </section>
 <section class="block" id="projects">
-<div class="wrap cols">
+<div class="wrap">
 <h2>Projects</h2>
+<p class="sub">Things I've built outside of work, from AI agents to a capstone on chest X-rays.</p>
 <div class="projects">
-<article class="project lead item" id="x-llmagent" data-label="LLM Agent and RAG Assistant" data-kind="Project" data-skills="python rag llm">
+<article class="project item" id="x-llmagent" data-label="LLM Agent and RAG Assistant" data-kind="Project" data-skills="python rag llm">
 <div class="pic"><svg viewBox="0 0 330 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="34" y="34" width="64" height="84" rx="8" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2" transform="rotate(-8 66 76)"/><rect x="44" y="30" width="64" height="84" rx="8" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2" transform="rotate(4 76 72)"/><rect x="38" y="32" width="64" height="84" rx="8" fill="#FFFFFF" stroke="#AD3A6A" stroke-width="2"/><rect x="48" y="46" width="44" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="59" width="36" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="72" width="44" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="85" width="28" height="6" rx="3" fill="#F4AEC8"/><rect x="48" y="98" width="40" height="6" rx="3" fill="#F4AEC8"/><path d="M116 75h30" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round"/><path d="M140 68l8 7-8 7" fill="none" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><circle cx="178" cy="72" r="20" fill="#FFFFFF" stroke="#86A94B" stroke-width="5"/><path d="M193 87l13 13" stroke="#86A94B" stroke-width="6" stroke-linecap="round"/><path d="M214 75h18" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round"/><path d="M228 68l8 7-8 7" fill="none" stroke="#AD3A6A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/><path d="M246 44h46a10 10 0 0 1 10 10v36a10 10 0 0 1-10 10h-24l-12 12v-12h-10a10 10 0 0 1-10-10V54a10 10 0 0 1 10-10z" fill="#3A0F23"/><rect x="254" y="58" width="40" height="6" rx="3" fill="#FAD4E1"/><rect x="254" y="71" width="30" height="6" rx="3" fill="#FAD4E1"/><rect x="254" y="84" width="36" height="6" rx="3" fill="#FAD4E1"/></svg></div>
+<div>
 <h3>LLM Agent and RAG Assistant</h3>
 <p class="stack">Python, OpenAI, Azure OpenAI, Claude and Gemini APIs. Florida International University project.</p>
 <p class="what">A RAG agent for document Q&amp;A and tool calls that runs across four LLM APIs.</p>
 <p class="what">It automated three manual document workflows through scripted batch summarization, classification, and data extraction.</p>
-</article>
-<div class="pair">
-<article class="project item" id="x-raginterface" data-label="Chat Interface Prototype" data-kind="Project" data-skills="typescript react">
-<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="60" y="14" width="200" height="124" rx="12" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><circle cx="76" cy="28" r="4" fill="#F4AEC8"/><circle cx="90" cy="28" r="4" fill="#F4AEC8"/><circle cx="104" cy="28" r="4" fill="#86A94B"/><rect x="150" y="42" width="96" height="24" rx="12" fill="#AD3A6A"/><rect x="162" y="51" width="72" height="6" rx="3" fill="#FFFFFF"/><rect x="74" y="72" width="124" height="36" rx="12" fill="#FAD4E1"/><rect x="86" y="81" width="100" height="6" rx="3" fill="#AD3A6A"/><rect x="86" y="94" width="72" height="6" rx="3" fill="#AD3A6A"/><rect x="74" y="116" width="150" height="14" rx="7" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><circle cx="238" cy="123" r="8" fill="#86A94B"/></svg></div>
-<h3>Chat Interface Prototype</h3>
-<p class="stack">Next.js, TypeScript, Tailwind CSS</p>
-<p class="what">A front-end chat interface that displays replies word by word, deployed on Vercel. Replies are simulated for now; no model is connected yet.</p>
-<ul class="links">
-<li><a href="https://rag-nine-dusky.vercel.app/">Open the prototype</a></li>
-<li><a href="https://github.com/Sv542/RAG">View the source</a></li>
-</ul>
+</div>
 </article>
 <article class="project item" id="x-concept" data-label="Concept Simulator" data-kind="Project" data-skills="typescript react llm">
 <div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><path d="M30 118h170M30 118V28" stroke="#AD3A6A" stroke-width="2.5" stroke-linecap="round" fill="none"/><path d="M30 78c14-44 28-44 42 0s28 44 42 0 28-44 42 0 28 44 42 0" fill="none" stroke="#86A94B" stroke-width="4" stroke-linecap="round"/><circle cx="72" cy="78" r="5" fill="#3A0F23"/><circle cx="156" cy="78" r="5" fill="#3A0F23"/><path d="M226 26h68" stroke="#3A0F23" stroke-width="4" stroke-linecap="round"/><path d="M260 26l-26 74" stroke="#F4AEC8" stroke-width="2.5" stroke-dasharray="4 5"/><circle cx="234" cy="100" r="11" fill="#FAD4E1" stroke="#F4AEC8" stroke-width="2"/><path d="M260 26l22 76" stroke="#AD3A6A" stroke-width="2.5"/><circle cx="282" cy="102" r="13" fill="#AD3A6A"/><path d="M244 122q16 10 30 2" fill="none" stroke="#3A0F23" stroke-width="2" stroke-linecap="round"/><path d="M270 119l5 5-7 2" fill="none" stroke="#3A0F23" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+<div>
 <h3>Concept Simulator</h3>
 <p class="stack">TypeScript, React, Gemini API, Vercel</p>
 <p class="what">Turns PDFs, images, and text files into interactive simulations of physics, math, and algorithms using the Gemini API.</p>
 <ul class="links">
-<li><a href="https://github.com/Sv542/concept-simulator">View the source</a></li>
+<li><a class="ulink" href="https://github.com/Sv542/concept-simulator">View the source</a></li>
 </ul>
-</article>
-<article class="project item" id="x-movie" data-label="Movie Review Chatbot" data-kind="Project" data-skills="python deeplearning">
-<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><text x="34" y="52" font-family="sans-serif" font-size="13" font-weight="600" fill="#3A0F23">16-bit</text><rect x="86" y="38" width="200" height="20" rx="10" fill="#F4AEC8"/><text x="34" y="92" font-family="sans-serif" font-size="13" font-weight="600" fill="#3A0F23">4-bit</text><rect x="86" y="78" width="200" height="20" rx="10" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><rect x="86" y="78" width="50" height="20" rx="10" fill="#86A94B"/><text x="86" y="126" font-family="sans-serif" font-size="12" fill="#AD3A6A">model-weight memory, about 75% less</text></svg></div>
-<h3>Movie Review Chatbot</h3>
-<p class="stack">Python, Hugging Face Transformers, PEFT, QLoRA</p>
-<p class="what">A transformer LLM fine-tuned with 4-bit QLoRA, which cut model-weight memory by about 75% versus 16-bit weights. Responses were scored for relevance and coherence.</p>
+</div>
 </article>
 <article class="project item" id="x-medical" data-label="Medical Report Generator" data-kind="Project" data-skills="python deeplearning">
 <div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="112" y="12" width="96" height="120" rx="14" fill="#FFFFFF" stroke="#3A0F23" stroke-width="2.5"/><ellipse cx="143" cy="72" rx="14" ry="30" fill="#AD3A6A" opacity="0.5" transform="rotate(4 143 72)"/><ellipse cx="177" cy="72" rx="14" ry="30" fill="#AD3A6A" opacity="0.5" transform="rotate(-4 177 72)"/><rect class="scan" x="102" y="34" width="116" height="3" rx="1.5" fill="#86A94B"/><rect x="204" y="104" width="108" height="28" rx="14" fill="#FFFFFF" stroke="#EADFE3" stroke-width="1.5"/><text x="258" y="122" text-anchor="middle" font-family="sans-serif" font-size="11" font-weight="600" fill="#241A20">Report generated</text></svg></div>
+<div>
 <h3>Medical Report Generator</h3>
 <p class="stack">Python, Flask, CNN encoder, Transformer decoder. Undergraduate capstone.</p>
 <p class="what">A Flask app serving a CNN encoder-decoder model that drafts radiology reports from paired chest X-rays.</p>
 <ul class="links">
-<li><a href="https://github.com/Sv542/xray-medical-report-generation-ai">View the source</a></li>
+<li><a class="ulink" href="https://github.com/Sv542/xray-medical-report-generation-ai">View the source</a></li>
 </ul>
-</article>
 </div>
+</article>
+<article class="project item" id="x-movie" data-label="Movie Review Chatbot" data-kind="Project" data-skills="python deeplearning">
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><text x="34" y="52" font-family="sans-serif" font-size="13" font-weight="600" fill="#3A0F23">16-bit</text><rect x="86" y="38" width="200" height="20" rx="10" fill="#F4AEC8"/><text x="34" y="92" font-family="sans-serif" font-size="13" font-weight="600" fill="#3A0F23">4-bit</text><rect x="86" y="78" width="200" height="20" rx="10" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><rect x="86" y="78" width="50" height="20" rx="10" fill="#86A94B"/><text x="86" y="126" font-family="sans-serif" font-size="12" fill="#AD3A6A">model-weight memory, about 75% less</text></svg></div>
+<div>
+<h3>Movie Review Chatbot</h3>
+<p class="stack">Python, Hugging Face Transformers, PEFT, QLoRA</p>
+<p class="what">A transformer LLM fine-tuned with 4-bit QLoRA, which cut model-weight memory by about 75% versus 16-bit weights. Responses were scored for relevance and coherence.</p>
+</div>
+</article>
+<article class="project item" id="x-raginterface" data-label="Chat Interface Prototype" data-kind="Project" data-skills="typescript react">
+<div class="pic"><svg viewBox="0 0 320 150" xmlns="http://www.w3.org/2000/svg" role="img" focusable="false"><rect x="60" y="14" width="200" height="124" rx="12" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><circle cx="76" cy="28" r="4" fill="#F4AEC8"/><circle cx="90" cy="28" r="4" fill="#F4AEC8"/><circle cx="104" cy="28" r="4" fill="#86A94B"/><rect x="150" y="42" width="96" height="24" rx="12" fill="#AD3A6A"/><rect x="162" y="51" width="72" height="6" rx="3" fill="#FFFFFF"/><rect x="74" y="72" width="124" height="36" rx="12" fill="#FAD4E1"/><rect x="86" y="81" width="100" height="6" rx="3" fill="#AD3A6A"/><rect x="86" y="94" width="72" height="6" rx="3" fill="#AD3A6A"/><rect x="74" y="116" width="150" height="14" rx="7" fill="#FFFFFF" stroke="#F4AEC8" stroke-width="2"/><circle cx="238" cy="123" r="8" fill="#86A94B"/></svg></div>
+<div>
+<h3>Chat Interface Prototype</h3>
+<p class="stack">Next.js, TypeScript, Tailwind CSS</p>
+<p class="what">A front-end chat interface that displays replies word by word, deployed on Vercel. Replies are simulated for now; no model is connected yet.</p>
+<ul class="links">
+<li><a class="ulink" href="https://rag-nine-dusky.vercel.app/">Open the prototype</a></li>
+<li><a class="ulink" href="https://github.com/Sv542/RAG">View the source</a></li>
+</ul>
+</div>
+</article>
 </div>
 </div>
 </section>
 <section class="block" id="skills">
-<div class="wrap cols">
+<div class="wrap two">
+<div>
 <h2>Skills</h2>
 <dl class="skills">
 <div><dt>Programming and tools</dt><dd>Python, SQL, JavaScript, TypeScript, AL (Dynamics 365 Business Central), C, C++, React, Node.js, Flask, Git, REST APIs, Vercel</dd></div>
@@ -457,9 +365,7 @@ body { font-size: 16px; }
 <div><dt>Prototyping and evaluation</dt><dd>Proofs of concept, workflow automation, experimentation</dd></div>
 </dl>
 </div>
-</section>
-<section class="block" id="education">
-<div class="wrap cols">
+<div id="education">
 <h2>Education</h2>
 <ul class="schools">
 <li>
@@ -473,23 +379,28 @@ body { font-size: 16px; }
 </li>
 </ul>
 </div>
+</div>
 </section>
 <section class="block" id="break">
-<div class="wrap cols">
-<h2>Take a break</h2>
+<div class="wrap">
+<div class="break">
 <div>
+<h2><svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M8 20h28v6a14 14 0 0 1-28 0z" fill="#FFFFFF" stroke="#1F1A1D" stroke-width="2.5" stroke-linejoin="round"/><path d="M36 22h3a4 4 0 0 1 0 8h-4" fill="none" stroke="#1F1A1D" stroke-width="2.5" stroke-linecap="round"/><path d="M10.5 22.5h23v2.5a11.500 11.500 0 0 1-23 0z" fill="#6E8F3B"/><path d="M17 14c-2-3 2-4 0-7M24 14c-2-3 2-4 0-7M31 14c-2-3 2-4 0-7" fill="none" stroke="#A8436B" stroke-width="2" stroke-linecap="round"/><path d="M6 44h32" stroke="#1F1A1D" stroke-width="2.5" stroke-linecap="round"/></svg>Matcha break</h2>
 <p class="game-intro">Six skills, plus matcha and a good run. Flip two cards at a time and match the pairs.</p>
-<div class="board" role="group" aria-label="Match the pairs game"></div>
 <p class="game-status" aria-live="polite"></p>
 <button type="button" class="again" hidden>Play again</button>
+</div>
+<div class="board" role="group" aria-label="Match the pairs game"></div>
 </div>
 </div>
 </section>
 </main>
 <footer class="contact" id="contact">
+<div class="finish" aria-hidden="true"></div>
 <div class="wrap">
+<p class="finish-tag">Finish line</p>
 <h2>Hiring for a software engineering role?</h2>
-<p>I'm in Miami and open to backend, full-stack and applied AI roles across the United States. Email is the fastest way to reach me. Off the clock, you'll find me with a matcha or out on a good run.</p>
+<p class="say">I'm in Miami and open to backend, full-stack and applied AI roles across the United States. Email is the fastest way to reach me. Off the clock, you'll find me with a matcha or out on a good run.</p>
 <a class="mail" href="mailto:srushtiv0000@gmail.com">srushtiv0000@gmail.com</a>
 <ul class="elsewhere">
 <li><a href="https://www.linkedin.com/in/srushti-visweswaraiah">LinkedIn</a></li>
@@ -503,7 +414,6 @@ body { font-size: 16px; }
 (function () {
 var chips = document.querySelectorAll(".chip");
 var items = document.querySelectorAll(".item");
-var tiles = document.querySelectorAll(".tiles i");
 var empty = document.querySelector(".results-empty");
 var count = document.querySelector(".results-count");
 var list = document.querySelector(".results-list");
@@ -519,13 +429,12 @@ if (has) hits.push(el);
 });
 chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-skill") === skill)); });
 document.body.classList.toggle("matching", !!skill);
-tiles.forEach(function (t, i) { t.classList.toggle("on", i < hits.length); });
 list.innerHTML = "";
 empty.hidden = !!skill;
 count.hidden = !skill;
 clear.hidden = !skill;
 if (!skill) return;
-count.textContent = hits.length + (hits.length === 1 ? " match for " : " matches for ") + label;
+count.textContent = hits.length + (hits.length === 1 ? " match for " : " matches for ") + label + ":";
 hits.forEach(function (el) {
 var li = document.createElement("li");
 var a = document.createElement("a");
@@ -556,7 +465,7 @@ var again = document.querySelector(".again");
 var open = [], moves = 0, found = 0, locked = false;
 function confetti() {
 if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-var colors = ["#F4AEC8", "#86A94B", "#FAD4E1", "#AD3A6A"];
+var colors = ["#6E8F3B", "#F8D7E1", "#A8436B", "#EAF1DC"];
 for (var i = 0; i < 36; i++) {
 var b = document.createElement("i");
 b.className = "bit";
@@ -582,7 +491,7 @@ if (a.getAttribute("data-name") === b.getAttribute("data-name")) {
 a.classList.add("done"); b.classList.add("done");
 found++;
 if (found === names.length) {
-status.innerHTML = "All eight matched in " + moves + " moves. Matching is kind of my thing. <a href=\"mailto:srushtiv0000@gmail.com\">Say hello</a>";
+status.innerHTML = "All eight matched in " + moves + " moves. Matching is kind of my thing. <a class=\"ulink\" href=\"mailto:srushtiv0000@gmail.com\">Say hello</a>";
 again.hidden = false;
 confetti();
 } else {
