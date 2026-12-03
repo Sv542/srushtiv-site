@@ -87,6 +87,38 @@ h1, h2 { font-family: var(--display); font-weight: 400; letter-spacing: -0.01em;
 .item { transition: opacity 0.25s, box-shadow 0.25s; scroll-margin-top: 24px; }
 body.matching .item:not(.hit) { opacity: 0.35; }
 body.matching .item.hit h3::after { content: "Match"; font-family: var(--body); font-size: 0.74rem; font-weight: 600; letter-spacing: 0; background: var(--blush); color: var(--ink); border-radius: 999px; padding: 2px 9px; margin-left: 10px; vertical-align: 3px; }
+/* Reading progress */
+.progress { position: fixed; top: 0; left: 0; height: 3px; width: 0; background: var(--matcha); z-index: 40; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+/* Ask my resume */
+.ask { display: flex; gap: 10px; }
+.ask input { flex: 1; min-width: 0; font: inherit; font-size: 1.05rem; padding: 13px 18px; border: 1px solid var(--ink); border-radius: 999px; background: var(--paper); color: var(--ink); }
+.ask input::placeholder { color: var(--soft); }
+.ask button { font: inherit; font-weight: 600; padding: 13px 22px; border-radius: 999px; border: 1px solid var(--ink); background: var(--ink); color: var(--white); cursor: pointer; }
+.ask button:hover { background: var(--matcha-deep); border-color: var(--matcha-deep); }
+.ask + .chips { margin-top: 12px; }
+.hits { list-style: none; margin: 4px 0 0; padding: 0; display: grid; gap: 8px; }
+.hits li { background: var(--paper); border: 1px solid var(--rule); border-radius: 8px; }
+.hits a { text-decoration: none; display: block; padding: 12px 14px; border-radius: 8px; }
+.hits a:hover { background: var(--blush-tint); }
+.hits .src { display: flex; justify-content: space-between; align-items: center; gap: 12px; font-size: 0.85rem; color: var(--soft); margin-bottom: 4px; }
+.hits .src b { color: var(--matcha-deep); font-weight: 600; }
+.hits p { margin: 0; font-size: 0.95rem; }
+.hits mark { background: var(--blush); color: inherit; border-radius: 3px; padding: 0 2px; }
+.meter { display: inline-block; width: 54px; height: 6px; border-radius: 3px; background: var(--rule); overflow: hidden; flex: none; }
+.meter i { display: block; height: 100%; background: var(--matcha); }
+.how { margin: 14px 0 0; font-size: 0.86rem; color: var(--soft); max-width: 76ch; }
+/* Similarity demo */
+.sim-grid { display: grid; grid-template-columns: repeat(8, 1fr); gap: 12px; }
+.tile { font: inherit; background: var(--white); border: 1px solid var(--rule); border-radius: 8px; padding: 12px 6px 8px; cursor: pointer; display: grid; justify-items: center; gap: 4px; }
+.tile svg { width: 100%; max-width: 64px; height: auto; display: block; }
+.tile .score { font-size: 0.8rem; color: var(--soft); font-variant-numeric: tabular-nums; min-height: 1.3em; }
+.tile:hover { border-color: var(--ink); }
+.tile.q { border-color: var(--ink); box-shadow: inset 0 0 0 1px var(--ink); }
+.tile.q .score { color: var(--ink); font-weight: 600; }
+.tile.near { border-color: var(--matcha); background: var(--matcha-tint); }
+.tile.far { opacity: 0.5; }
+.sim-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 18px; margin: 0 0 16px; font-weight: 500; min-height: 1.6em; }
 /* Sections */
 .block { padding-top: 88px; }
 .block > .wrap > h2, .two h2 { font-weight: 400; font-size: clamp(2.3rem, 4vw, 3.2rem); line-height: 1.05; margin-bottom: 8px; }
@@ -177,6 +209,9 @@ body { font-size: 16px; }
 .bib dl div { grid-template-columns: 84px 1fr; }
 .card { font-size: 0.8rem; }
 .board { gap: 7px; }
+.sim-grid { grid-template-columns: repeat(4, 1fr); gap: 8px; }
+.ask { flex-wrap: wrap; }
+.ask button { flex: 1; }
 }
 @media (prefers-reduced-motion: reduce) {
 html { scroll-behavior: auto; }
@@ -188,11 +223,13 @@ html { scroll-behavior: auto; }
 </head>
 <body>
 <a class="skip" href="#main">Skip to main content</a>
+<div class="progress" aria-hidden="true"></div>
 <header class="wrap top" id="top">
 <a class="name-mark" href="#top">Srushti Visweswaraiah</a>
 <nav aria-label="Sections">
 <ul>
 <li><a href="#experience">Experience</a></li>
+<li><a href="#similarity">Demo</a></li>
 <li><a href="#projects">Projects</a></li>
 <li><a href="#skills">Skills</a></li>
 <li><a href="#contact">Contact</a></li>
@@ -225,27 +262,34 @@ html { scroll-behavior: auto; }
 <section class="filter" aria-labelledby="filter-title">
 <div class="wrap filter-in">
 <div>
-<h2 id="filter-title">What are you hiring for?</h2>
-<p class="filter-help">Select a skill to see where I've used it.</p>
+<h2 id="filter-title">Ask my resume</h2>
+<p class="filter-help">Type a skill or a question, or pick one. The best-matching lines on this page are ranked for you.</p>
 </div>
 <div>
-<div class="chips" role="group" aria-label="Skills to match">
-<button type="button" class="chip" data-skill="rest" aria-pressed="false">REST APIs</button>
-<button type="button" class="chip" data-skill="react" aria-pressed="false">React</button>
-<button type="button" class="chip" data-skill="python" aria-pressed="false">Python</button>
-<button type="button" class="chip" data-skill="typescript" aria-pressed="false">TypeScript</button>
-<button type="button" class="chip" data-skill="rag" aria-pressed="false">RAG and agents</button>
-<button type="button" class="chip" data-skill="llm" aria-pressed="false">LLM APIs</button>
-<button type="button" class="chip" data-skill="testing" aria-pressed="false">Testing and CI</button>
-<button type="button" class="chip" data-skill="databases" aria-pressed="false">Databases</button>
-<button type="button" class="chip" data-skill="deeplearning" aria-pressed="false">Deep learning</button>
+<form class="ask" role="search">
+<label class="sr" for="q">Search this resume</label>
+<input id="q" type="search" autocomplete="off" placeholder="Try: REST APIs, RAG, testing, React">
+<button type="submit">Search</button>
+</form>
+<div class="chips" role="group" aria-label="Example searches">
+<button type="button" class="chip">REST APIs</button>
+<button type="button" class="chip">React</button>
+<button type="button" class="chip">Python</button>
+<button type="button" class="chip">RAG and agents</button>
+<button type="button" class="chip">LLM APIs</button>
+<button type="button" class="chip">Testing and CI</button>
+<button type="button" class="chip">Databases</button>
+<button type="button" class="chip">Deep learning</button>
+<button type="button" class="chip">Microsoft stack</button>
+<button type="button" class="chip">Teaching</button>
 </div>
 <div class="results" aria-live="polite">
-<p class="results-empty">Matching roles and projects are highlighted below.</p>
+<p class="results-empty">Results appear here, and matching roles and projects are highlighted further down.</p>
 <p class="results-count" hidden></p>
-<ul class="results-list"></ul>
-<button type="button" class="clear" hidden>Clear selection</button>
+<button type="button" class="clear" hidden>Clear</button>
 </div>
+<ul class="hits"></ul>
+<p class="how">How this works: retrieval only. Every line on this page is scored against your words with BM25, the ranking step a RAG system runs before a model writes an answer. No AI model is involved here.</p>
 </div>
 </div>
 </section>
@@ -260,8 +304,8 @@ html { scroll-behavior: auto; }
 <h3>Backend Engineering Intern</h3>
 <p class="where">Matchy Matchy Inc., Miami, FL</p>
 <ul>
-<li>Build REST APIs, background jobs, and indexed database schemas for internal training projects, refining each implementation through weekly code reviews and written feedback from a senior engineer.</li>
-<li>Profile slow endpoints and add unit and integration tests in CI to catch API regressions.</li>
+<li>Build REST APIs, background jobs, and indexed database schemas in a training sandbox at the company behind Aura, an AI shopping assistant, refining implementations through weekly 1:1 code reviews and written feedback.</li>
+<li>Profile slow REST endpoints to identify bottlenecks and add CI unit and integration tests to catch API regressions.</li>
 </ul>
 </li>
 <li class="item" id="x-ta" data-label="Graduate Teaching Assistant, FIU" data-kind="Experience" data-skills="">
@@ -269,7 +313,7 @@ html { scroll-behavior: auto; }
 <h3>Graduate Teaching Assistant</h3>
 <p class="where">Florida International University, Miami, FL</p>
 <ul>
-<li>Led weekly labs and office hours for 100+ students over four semesters, helping students debug C assignments in Operating Systems and evaluate models in Artificial Intelligence.</li>
+<li>Led weekly labs and office hours for 100+ students over 4 semesters, helping students debug C assignments in Operating Systems and evaluate AI models in Artificial Intelligence.</li>
 </ul>
 </li>
 <li class="item" id="x-softdev" data-label="Software Developer, Matchy Matchy" data-kind="Experience" data-skills="react">
@@ -278,7 +322,7 @@ html { scroll-behavior: auto; }
 <p class="where">Matchy Matchy Inc., India</p>
 <ul>
 <li>Built and tested React search and recommendation interfaces that let shoppers find visually similar products across retailers from a photo or product link, working with product stakeholders on workflow design and experiments.</li>
-<li>Reviewed matches from photo and product-link searches, flagged unrelated retailer listings, and shared recurring mismatch patterns with the model team to guide improvements in search relevance.</li>
+<li>Reviewed AI-powered matches across 2 input types (photos and product links), flagged unrelated retailer listings, and shared recurring mismatch patterns with the model team to guide improvements in search relevance.</li>
 </ul>
 </li>
 <li class="item" id="x-aptean" data-label="Associate Software Developer, Aptean India" data-kind="Experience" data-skills="rest testing">
@@ -286,12 +330,21 @@ html { scroll-behavior: auto; }
 <h3>Associate Software Developer</h3>
 <p class="where">Aptean India</p>
 <ul>
-<li>Shipped four production features in AL for Aptean Food &amp; Beverage ERP (Microsoft Dynamics 365 Business Central) across REST APIs and the user interface, contributing to a 10% improvement in sprint delivery efficiency.</li>
+<li>Shipped 4 production features in AL for Aptean Food &amp; Beverage ERP (Microsoft Dynamics 365 Business Central) across REST APIs and the user interface, contributing to a 10% improvement in sprint delivery efficiency.</li>
 <li>Improved reliability and performance by tracing critical defects to root causes and validating fixes with unit tests.</li>
 </ul>
 </li>
 <li class="start">Started here, March 2023.</li>
 </ol>
+</div>
+</section>
+<section class="block" id="similarity">
+<div class="wrap">
+<h2>Similarity search, in miniature</h2>
+<p class="sub">At Matchy Matchy I built the interfaces for finding visually similar products. This is the same idea at toy scale: pick any shape and the others are ranked by how alike they are.</p>
+<p class="sim-bar" aria-live="polite"><span class="sim-status">Pick a shape to rank the rest.</span><button type="button" class="clear sim-reset" hidden>Reset order</button></p>
+<div class="sim-grid" role="group" aria-label="Shapes to compare"></div>
+<p class="how">How this works: each shape is four numbers, two for colour (so that neighbouring colours on the wheel stay close), one for roundness and one for size. The score is the cosine similarity between two shapes' numbers: 1.00 is identical, lower is less alike. Production systems do the same with image embeddings that have hundreds of dimensions.</p>
 </div>
 </section>
 <section class="block" id="projects">
@@ -304,8 +357,8 @@ html { scroll-behavior: auto; }
 <div>
 <h3>LLM Agent and RAG Assistant</h3>
 <p class="stack">Python, OpenAI, Azure OpenAI, Claude and Gemini APIs. Florida International University project.</p>
-<p class="what">A RAG agent for document Q&amp;A and tool calls that runs across four LLM APIs.</p>
-<p class="what">It automated three manual document workflows through scripted batch summarization, classification, and data extraction.</p>
+<p class="what">A RAG agent for document Q&amp;A and tool calls that runs across 4 LLM APIs.</p>
+<p class="what">It automated 3 manual document workflows through scripted batch summarization, classification, and data extraction.</p>
 </div>
 </article>
 <article class="project item" id="x-concept" data-label="Concept Simulator" data-kind="Project" data-skills="typescript react llm">
@@ -412,48 +465,125 @@ html { scroll-behavior: auto; }
 </footer>
 <script>
 (function () {
-var chips = document.querySelectorAll(".chip");
-var items = document.querySelectorAll(".item");
+var STOP = {};
+"a an and are as at be by can do does did for from has have her how i in is it me my of on or she show that the this to was what where which who with you your any about tell know used use using work worked experience".split(" ").forEach(function (w) { STOP[w] = 1; });
+function stem(w) {
+if (w.length > 4 && /ies$/.test(w)) return w.slice(0, -3) + "y";
+if (w.length > 5 && /ing$/.test(w)) return w.slice(0, -3);
+if (w.length > 4 && /ed$/.test(w)) return w.slice(0, -2);
+if (w.length > 3 && /s$/.test(w) && !/ss$/.test(w)) return w.slice(0, -1);
+return w;
+}
+function words(t) { return t.toLowerCase().match(/[a-z0-9+#]+/g) || []; }
+function toks(t) { return words(t).filter(function (w) { return !STOP[w]; }).map(stem); }
+var RAW = {
+api: "rest endpoint", rest: "api endpoint", ai: "llm rag agent model artificial intelligence openai gemini claude",
+llm: "rag agent openai gemini claude transformer", rag: "retrieval agent llm", agent: "rag llm tool",
+frontend: "react interface typescript", backend: "rest api database job", test: "ci unit integration",
+ci: "test integration", database: "sql schema index", db: "database sql schema", deep: "cnn transformer qlora",
+learning: "model", ml: "model deep cnn transformer", microsoft: "azure dynamics al", cloud: "azure vercel",
+teach: "student lab", js: "javascript", ts: "typescript", react: "interface", stack: ""
+};
+var SYN = {};
+Object.keys(RAW).forEach(function (k) { SYN[stem(k)] = toks(RAW[k]); });
+var docs = [];
+function add(el, label, kind, text, head) {
+var t = toks(text), h = toks(head || ""), tf = {};
+t.forEach(function (w) { tf[w] = (tf[w] || 0) + 1; });
+h.forEach(function (w) { tf[w] = (tf[w] || 0) + 0.5; });
+docs.push({ el: el, label: label, kind: kind, text: text, tf: tf, len: t.length + h.length * 0.5 });
+}
+document.querySelectorAll(".item").forEach(function (el) {
+var head = el.querySelector("h3").textContent + " " + (el.querySelector(".where, .stack") || { textContent: "" }).textContent;
+el.querySelectorAll("ul:not(.links) li, p.what").forEach(function (p) {
+add(el, el.getAttribute("data-label"), el.getAttribute("data-kind"), p.textContent, head);
+});
+});
+document.querySelectorAll(".skills div").forEach(function (el, i) {
+el.id = "s-" + i;
+add(el, el.querySelector("dt").textContent, "Skills", el.querySelector("dd").textContent, el.querySelector("dt").textContent);
+});
+document.querySelectorAll(".schools li").forEach(function (el, i) {
+el.id = "e-" + i;
+var ps = [].map.call(el.querySelectorAll("p"), function (p) { return p.textContent; }).join(" ");
+add(el, el.querySelector("h3").textContent, "Education", ps, el.querySelector("h3").textContent);
+});
+var N = docs.length, df = {}, avg = 0;
+docs.forEach(function (d) { avg += d.len; Object.keys(d.tf).forEach(function (w) { df[w] = (df[w] || 0) + 1; }); });
+avg = avg / N;
+function search(q) {
+var weights = {};
+toks(q).forEach(function (w) {
+weights[w] = 1;
+(SYN[w] || []).forEach(function (s) { if (!weights[s]) weights[s] = 0.45; });
+});
+var out = [];
+docs.forEach(function (d) {
+var s = 0;
+Object.keys(weights).forEach(function (w) {
+var f = d.tf[w];
+if (!f) return;
+var idf = Math.log(1 + (N - df[w] + 0.5) / (df[w] + 0.5));
+s += weights[w] * idf * (f * 2.4) / (f + 1.4 * (0.4 + 0.6 * d.len / avg));
+});
+if (s > 0) out.push({ d: d, s: s });
+});
+out.sort(function (a, b) { return b.s - a.s; });
+return { hits: out, weights: weights };
+}
+var input = document.getElementById("q");
+var list = document.querySelector(".hits");
 var empty = document.querySelector(".results-empty");
 var count = document.querySelector(".results-count");
-var list = document.querySelector(".results-list");
-var clear = document.querySelector(".clear");
-var current = null;
-function show(skill, label) {
-current = skill;
-var hits = [];
-items.forEach(function (el) {
-var has = !!skill && el.getAttribute("data-skills").split(" ").indexOf(skill) !== -1;
-el.classList.toggle("hit", has);
-if (has) hits.push(el);
-});
-chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-skill") === skill)); });
-document.body.classList.toggle("matching", !!skill);
-list.innerHTML = "";
-empty.hidden = !!skill;
-count.hidden = !skill;
-clear.hidden = !skill;
-if (!skill) return;
-count.textContent = hits.length + (hits.length === 1 ? " match for " : " matches for ") + label + ":";
-hits.forEach(function (el) {
-var li = document.createElement("li");
-var a = document.createElement("a");
-a.href = "#" + el.id;
-a.appendChild(document.createTextNode(el.getAttribute("data-label")));
-var kind = document.createElement("span");
-kind.textContent = el.getAttribute("data-kind");
-a.appendChild(kind);
-li.appendChild(a);
-list.appendChild(li);
-});
+var clear = document.querySelector(".filter .clear");
+var items = document.querySelectorAll(".item");
+function marked(text, weights) {
+var p = document.createElement("p"), last = 0, re = /[A-Za-z0-9+#]+/g, m;
+while ((m = re.exec(text))) {
+if (weights[stem(m[0].toLowerCase())] && !STOP[m[0].toLowerCase()]) {
+p.appendChild(document.createTextNode(text.slice(last, m.index)));
+var k = document.createElement("mark");
+k.textContent = m[0];
+p.appendChild(k);
+last = m.index + m[0].length;
 }
-chips.forEach(function (c) {
-c.addEventListener("click", function () {
-var s = c.getAttribute("data-skill");
-if (s === current) show(null); else show(s, c.textContent);
+}
+p.appendChild(document.createTextNode(text.slice(last)));
+return p;
+}
+function run(q) {
+q = q.trim();
+list.innerHTML = "";
+items.forEach(function (el) { el.classList.remove("hit"); });
+document.body.classList.toggle("matching", false);
+empty.hidden = !!q; count.hidden = !q; clear.hidden = !q;
+if (!q) return;
+var r = search(q), top = r.hits.slice(0, 5);
+if (!top.length) { count.textContent = "No lines match “" + q + "”. Try a skill such as Python, React or testing."; return; }
+count.textContent = "Top " + top.length + " of " + r.hits.length + " matching lines for “" + q + "”";
+top.forEach(function (h) {
+var li = document.createElement("li"), a = document.createElement("a");
+a.href = "#" + h.d.el.id;
+var src = document.createElement("div"); src.className = "src";
+var who = document.createElement("span"), b = document.createElement("b");
+b.textContent = h.d.kind;
+who.appendChild(b); who.appendChild(document.createTextNode(" · " + h.d.label));
+var meter = document.createElement("span"); meter.className = "meter"; meter.title = "Relevance score " + h.s.toFixed(2);
+var bar = document.createElement("i"); bar.style.width = Math.round(100 * h.s / top[0].s) + "%";
+meter.appendChild(bar);
+src.appendChild(who); src.appendChild(meter);
+a.appendChild(src); a.appendChild(marked(h.d.text, r.weights));
+li.appendChild(a); list.appendChild(li);
+if (h.d.el.classList.contains("item")) h.d.el.classList.add("hit");
 });
+document.body.classList.toggle("matching", !!document.querySelector(".item.hit"));
+}
+document.querySelector(".ask").addEventListener("submit", function (e) { e.preventDefault(); run(input.value); });
+input.addEventListener("input", function () { run(input.value); });
+document.querySelectorAll(".filter .chip").forEach(function (c) {
+c.addEventListener("click", function () { input.value = c.textContent; run(input.value); });
 });
-clear.addEventListener("click", function () { show(null); });
+clear.addEventListener("click", function () { input.value = ""; run(""); input.focus(); });
 })();
 </script>
 <script>
@@ -528,6 +658,74 @@ board.appendChild(c);
 }
 again.addEventListener("click", deal);
 deal();
+})();
+</script>
+<script>
+(function () {
+var grid = document.querySelector(".sim-grid");
+var status = document.querySelector(".sim-status");
+var reset = document.querySelector(".sim-reset");
+var data = [[340, 0.9, 0.9], [95, 0.2, 0.6], [205, 1, 0.5], [45, 0.1, 0.95], [350, 0.5, 0.55], [100, 0.9, 0.85], [280, 0.3, 0.8], [20, 1, 0.7], [330, 0.1, 0.9], [85, 0.6, 0.5], [215, 0.4, 0.9], [300, 0.8, 0.6], [40, 0.7, 0.55], [345, 1, 0.6], [110, 0, 0.9], [190, 0.8, 0.75]];
+var NS = "http://www.w3.org/2000/svg";
+function vec(d) { var a = d[0] * Math.PI / 180; return [Math.cos(a), Math.sin(a), (d[1] - 0.5) * 1.6, (d[2] - 0.7) * 2.4]; }
+function cos(a, b) { var s = 0, x = 0, y = 0; for (var i = 0; i < a.length; i++) { s += a[i] * b[i]; x += a[i] * a[i]; y += b[i] * b[i]; } return s / Math.sqrt(x * y); }
+var tiles = data.map(function (d, i) {
+var b = document.createElement("button");
+b.type = "button"; b.className = "tile";
+b.setAttribute("aria-label", "Shape " + (i + 1));
+var svg = document.createElementNS(NS, "svg");
+svg.setAttribute("viewBox", "0 0 64 64"); svg.setAttribute("aria-hidden", "true");
+var w = 54 * d[2], r = document.createElementNS(NS, "rect");
+r.setAttribute("x", 32 - w / 2); r.setAttribute("y", 32 - w / 2);
+r.setAttribute("width", w); r.setAttribute("height", w); r.setAttribute("rx", d[1] * w / 2);
+r.setAttribute("fill", "hsl(" + d[0] + " 62% 70%)"); r.setAttribute("stroke", "hsl(" + d[0] + " 42% 40%)"); r.setAttribute("stroke-width", "2");
+svg.appendChild(r); b.appendChild(svg);
+var s = document.createElement("span"); s.className = "score"; b.appendChild(s);
+b.addEventListener("click", function () { rank(i); });
+grid.appendChild(b);
+return { el: b, score: s, v: vec(d) };
+});
+function reorder(order) {
+var first = tiles.map(function (t) { return t.el.getBoundingClientRect(); });
+order.forEach(function (idx, pos) { tiles[idx].el.style.order = pos; });
+if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+tiles.forEach(function (t, i) {
+var last = t.el.getBoundingClientRect();
+var dx = first[i].left - last.left, dy = first[i].top - last.top;
+if (!dx && !dy) return;
+t.el.style.transition = "none";
+t.el.style.transform = "translate(" + dx + "px," + dy + "px)";
+requestAnimationFrame(function () { requestAnimationFrame(function () {
+t.el.style.transition = "transform 0.55s cubic-bezier(.2,.7,.2,1)";
+t.el.style.transform = "";
+}); });
+});
+}
+function rank(q) {
+var sims = tiles.map(function (t) { return cos(tiles[q].v, t.v); });
+var order = tiles.map(function (_, i) { return i; }).sort(function (a, b) { return (b === q ? -9 : 0) - (a === q ? -9 : 0) || sims[b] - sims[a]; });
+order.splice(order.indexOf(q), 1); order.unshift(q);
+tiles.forEach(function (t, i) {
+var pos = order.indexOf(i);
+t.el.classList.toggle("q", i === q);
+t.el.classList.toggle("near", i !== q && pos <= 3);
+t.el.classList.toggle("far", pos > 8);
+t.score.textContent = i === q ? "picked" : sims[i].toFixed(2);
+t.el.setAttribute("aria-label", "Shape " + (i + 1) + (i === q ? ", picked" : ", similarity " + sims[i].toFixed(2)));
+});
+reorder(order);
+status.textContent = "Ranked by similarity to shape " + (q + 1) + ". The three closest are outlined in green.";
+reset.hidden = false;
+}
+reset.addEventListener("click", function () {
+tiles.forEach(function (t) { t.el.className = "tile"; t.score.textContent = ""; });
+reorder(tiles.map(function (_, i) { return i; }));
+status.textContent = "Pick a shape to rank the rest.";
+reset.hidden = true;
+});
+var bar = document.querySelector(".progress");
+function prog() { var h = document.documentElement; bar.style.width = (100 * h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) + "%"; }
+window.addEventListener("scroll", prog, { passive: true }); prog();
 })();
 </script>
 </body>
